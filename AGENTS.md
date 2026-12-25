@@ -20,7 +20,7 @@ Lead with the applications. Keep a short index and one Docsify page per program 
 
 Use plain UK English. Define terms, abbreviations, units and denominators before use. Use real headings, regular sidebar text and a blank line after tables. Reread for scientific accuracy and clarity, then verify links and examples.
 
-Keep sample data secondary. Group files by source under `data/` with any lookup tables alongside them. Include only openly redistributable examples with attribution and terms. Select inputs for distinct test cases, verify their contents and record useful dimensions or limitations in an existing table or guide. Avoid extra manifests and per-dataset manuals.
+Keep sample data secondary. Group files by source under `data/` with any lookup tables alongside them. Include only openly redistributable examples with attribution and terms. Select inputs for distinct test cases, verify their contents and record useful dimensions or limitations in an existing table or guide. For derived or simulated examples, record the source, purpose, transformations, parameters and any random seed alongside the example. Prefer reproducible commands to storing copies. Avoid extra manifests and per-dataset manuals.
 
 ## Verification
 

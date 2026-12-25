@@ -1,0 +1,255 @@
+/* SPDX-License-Identifier: MIT
+ * Fit lengths on a fixed topology. Keep file formats and model selection
+ * here so fit.c can work entirely with Curupixá objects. */
+#include "fit.h"
+#include <errno.h>
+#include <math.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+typedef struct {
+  fit_options fit;
+  const char *alphabet, *alignment, *tree;
+  double kappa;
+} arguments;
+
+static void usage (FILE *out)
+{
+  fprintf (out,
+    "Usage: fit-branches [options] alignment tree\n"
+    "Write one fitted Newick tree to stdout. Scores and warnings go to stderr.\n"
+    "  --mode full|grid|refine|compare   continuous (default), discrete, both in sequence,\n"
+    "                                    or independent fits with the higher score retained\n"
+    "  --points N     logarithmically spaced lengths for discrete fits (default 32)\n"
+    "  --rounds N     maximum rounds per fit (default 20, 0 to score starting lengths)\n"
+    "  --min X        positive lower bound (default 1e-8)\n"
+    "  --max X        upper bound (default 3 substitutions per site)\n"
+    "  --kappa X      DNA transition/transversion rate ratio (default 1, JC69)\n"
+    "  --states ABC   equal-rates categorical model with the listed states instead of DNA\n");
+}
+
+static bool number (const char *text, double *value)
+{
+  char *end;
+  errno = 0;
+  *value = strtod (text, &end);
+  return !errno && !*end && isfinite (*value) && *value > 0;
+}
+
+static bool count (const char *text, size_t *value)
+{
+  char *end;
+  errno = 0;
+  unsigned long long n = strtoull (text, &end, 10);
+  if (errno || *end || *text < '0' || *text > '9' || n > SIZE_MAX) return false;
+  *value = (size_t)n;
+  return true;
+}
+
+static bool parse (int argc, char **argv, arguments *args)
+{
+  *args = (arguments){.fit = {FULL, 20, 32, 1e-8, 3}, .kappa = 1};
+  bool has_kappa = false, has_points = false;
+  int i = 1;
+  for (; i + 3 < argc; i += 2) {
+    const char *key = argv[i], *v = argv[i + 1];
+    if (!strcmp (key, "--mode")) {
+      if (!strcmp (v, "grid")) args->fit.mode = GRID;
+      else if (!strcmp (v, "full")) args->fit.mode = FULL;
+      else if (!strcmp (v, "refine")) args->fit.mode = REFINE;
+      else if (!strcmp (v, "compare")) args->fit.mode = COMPARE;
+      else return false;
+    } else if (!strcmp (key, "--points")) {
+      has_points = true;
+      if (!count (v, &args->fit.points) || args->fit.points < 2 ||
+          args->fit.points > SIZE_MAX / sizeof (double)) return false;
+    } else if (!strcmp (key, "--rounds")) {
+      if (!count (v, &args->fit.rounds)) return false;
+    } else if (!strcmp (key, "--min")) {
+      if (!number (v, &args->fit.minimum)) return false;
+    } else if (!strcmp (key, "--max")) {
+      if (!number (v, &args->fit.maximum)) return false;
+    } else if (!strcmp (key, "--states")) {
+      args->alphabet = v;
+    } else if (!strcmp (key, "--kappa")) {
+      has_kappa = true;
+      if (!number (v, &args->kappa)) return false;
+    } else return false;
+  }
+  if (i + 2 != argc || !strncmp (argv[i], "--", 2) || !strncmp (argv[i + 1], "--", 2)) return false;
+  args->alignment = argv[i];
+  args->tree = argv[i + 1];
+  return args->fit.minimum < args->fit.maximum && !(args->alphabet && has_kappa)
+         && !(has_points && args->fit.mode == FULL);
+}
+
+/* The FASTA reader uppercases rows. Site-major indices allow a caller to
+ * supply a generic unordered alphabet without a DNA ambiguity conversion. */
+static crpx_status categorical (const crpx_alignment *a, const char *symbols, crpx_character_data **out)
+{
+  size_t k = strlen (symbols), n = crpx_alignment_taxa (a), sites = crpx_alignment_sites (a);
+  if (k < 2 || strspn (symbols, "0123456789ABCDEFGHIJKLMNOPQRSTUVWYZ") != k) {
+    fprintf (stderr, "List at least two uppercase letters or digits. X, ? and - mean missing.\n");
+    return CRPX_ERROR_INVALID_ARGUMENT;
+  }
+  for (size_t j = 0; j < k; ++j)
+    if (strchr (symbols + j + 1, symbols[j])) {
+      fprintf (stderr, "Duplicate state '%c' in --states.\n", symbols[j]);
+      return CRPX_ERROR_INVALID_ARGUMENT;
+    }
+  if (n > SIZE_MAX / sites) return CRPX_ERROR_OVERFLOW;
+  size_t *values = calloc (n * sites, sizeof (*values));
+  const char **names = calloc (n, sizeof (*names));
+  crpx_status s = values && names ? CRPX_OK : CRPX_ERROR_ALLOCATION;
+  for (size_t i = 0; i < n && !s; ++i) {
+    names[i] = crpx_alignment_name (a, i);
+    const char *row = crpx_alignment_sequence (a, i);
+    for (size_t j = 0; j < sites; ++j) {
+      const char *symbol = strchr (symbols, row[j]);
+      if (!symbol && !strchr ("?-X", row[j])) {
+        fprintf (stderr, "%s, column %zu: '%c' is absent from --states.\n", names[i], j + 1, row[j]);
+        s = CRPX_ERROR_INVALID_ARGUMENT;
+        break;
+      }
+      values[j * n + i] = symbol ? (size_t)(symbol - symbols) : SIZE_MAX;
+    }
+  }
+  if (!s) s = crpx_character_data_from_states (names, n, sites, k, values, NULL, true, out);
+  free (values);
+  free (names);
+  return s;
+}
+
+/* A column observed in only one taxon contributes a constant under these
+ * stationary models. An all-ones vector denotes missing data (including
+ * gaps). Partial ambiguity still carries information. */
+static crpx_status check_overlap (const crpx_character_data *data, crpx_global_t logger)
+{
+  size_t n = crpx_character_data_taxa (data), k = crpx_character_data_states (data);
+  bool *shared = calloc (n, sizeof (*shared));
+  if (!shared) return CRPX_ERROR_ALLOCATION;
+  const double *row = crpx_character_data_pattern_data (data);
+  for (size_t p = 0; p < crpx_character_data_patterns (data); ++p) {
+    size_t first = n;
+    for (size_t i = 0; i < n; ++i, row += k) {
+      size_t j = 0;
+      while (j < k && row[j] == 1) ++j;
+      if (j == k) continue;
+      if (first == n) first = i;
+      else shared[first] = shared[i] = true;
+    }
+  }
+  size_t missing = 0;
+  for (size_t i = 0; i < n; ++i) missing += !shared[i];
+  free (shared);
+  if (missing == n) {
+    crpx_logger_error (logger, "No column has observations for two or more taxa");
+    return CRPX_ERROR_INVALID_ARGUMENT;
+  }
+  if (missing)
+    crpx_logger_warning (logger, "Tips without shared observations: %zu. Their lengths are unconstrained", missing);
+  return CRPX_OK;
+}
+
+static crpx_status read_data (const arguments *args, crpx_character_data **out,
+                              crpx_substitution_model **model)
+{
+  crpx_alignment *a = NULL;
+  crpx_status s = crpx_alignment_read (args->alignment, false, &a);
+  if (s) return s;
+  if (!crpx_alignment_is_aligned (a) || crpx_alignment_taxa (a) < 2 || !crpx_alignment_sites (a)) {
+    fprintf (stderr, "Supply at least two non-empty rows of equal width.\n");
+    s = CRPX_ERROR_INVALID_ARGUMENT;
+  } else if (args->alphabet) {
+    s = categorical (a, args->alphabet, out);
+    if (!s) s = crpx_substitution_model_poisson (strlen (args->alphabet), model);
+  } else {
+    /* Equal frequencies give K80. Its kappa=1 case is JC69, for which
+     * Curupixá has a specialised equal-rates transition calculation. */
+    s = crpx_character_data_from_alignment_dna (a, true, out);
+    if (!s && args->kappa == 1) s = crpx_substitution_model_poisson (4, model);
+    else if (!s) s = crpx_substitution_model_hky ((double[]){1, 1, 1, 1}, args->kappa, model);
+  }
+  crpx_alignment_free (a);
+  return s;
+}
+
+static crpx_status analyse (const arguments *args, crpx_global_t logger)
+{
+  crpx_character_data *data = NULL;
+  crpx_substitution_model *model = NULL;
+  crpx_tree_space *space = NULL;
+  crpx_tree *tree = NULL;
+  char *newick = NULL;
+  size_t offset = 0;
+  crpx_status s = read_data (args, &data, &model);
+  if (s) {
+    crpx_logger_error (logger, "Check alignment %s, alphabet and model (%s)", args->alignment, crpx_status_string (s));
+    if (s == CRPX_ERROR_UNSUPPORTED)
+      crpx_logger_error (logger, "For compressed input, enable the matching codec in Curupixá or decompress first");
+    goto done;
+  }
+  s = check_overlap (data, logger);
+  if (s) {
+    if (s == CRPX_ERROR_ALLOCATION)
+      crpx_logger_error (logger, "Insufficient memory to check overlap in %s", args->alignment);
+    goto done;
+  }
+  s = crpx_tree_space_read_file (args->tree, &space, &offset);
+  if (s) {
+    crpx_logger_error (logger, "Cannot read %s at byte %zu (%s)", args->tree, offset, crpx_status_string (s));
+    goto done;
+  }
+  if (crpx_tree_space_size (space) != 1) {
+    crpx_logger_error (logger, "Expected one tree in %s, found %zu", args->tree, crpx_tree_space_size (space));
+    s = CRPX_ERROR_INVALID_ARGUMENT;
+    goto done;
+  }
+  fprintf (stderr, "taxa=%zu sites=%zu patterns=%zu model=%s", crpx_character_data_taxa (data),
+           crpx_character_data_sites (data), crpx_character_data_patterns (data),
+           args->alphabet ? "Mk" : (args->kappa == 1 ? "JC69" : "K80"));
+  if (args->alphabet) fprintf (stderr, " states=%s\n", args->alphabet);
+  else fprintf (stderr, " kappa=%.9g\n", args->kappa);
+
+  /* space owns the input tree. The output remains private until every
+   * likelihood calculation and the final serialisation have succeeded. */
+  s = fit_branches (crpx_tree_space_get (space, 0), data, model, &args->fit, logger, &tree);
+  if (s) {
+    crpx_logger_error (logger, "Cannot fit lengths on %s (%s)", args->tree, crpx_status_string (s));
+    goto done;
+  }
+  s = crpx_tree_to_newick (tree, &newick);
+  if (!s && (printf ("%s\n", newick) < 0 || fflush (stdout))) s = CRPX_ERROR_IO;
+  if (s) crpx_logger_error (logger, "Cannot write Newick (%s)", crpx_status_string (s));
+done:
+  crpx_tree_string_free (newick);
+  crpx_tree_free (tree);
+  crpx_tree_space_free (space);
+  crpx_character_data_free (data);
+  crpx_substitution_model_free (model);
+  return s;
+}
+
+int main (int argc, char **argv)
+{
+  if (argc == 2 && !strcmp (argv[1], "--help")) {
+    usage (stdout);
+    return 0;
+  }
+  arguments args;
+  if (!parse (argc, argv, &args)) {
+    usage (stderr);
+    return 2;
+  }
+  crpx_global_t logger = crpx_global_new (1, "warning");
+  if (!logger) {
+    fprintf (stderr, "Cannot initialise the Curupixá logger.\n");
+    return 1;
+  }
+  crpx_diagnostic_handler old = crpx_diagnostic_set_handler (crpx_logger_diagnostic_callback, logger);
+  crpx_status s = analyse (&args, logger);
+  crpx_diagnostic_set_handler (old.callback, old.user_data);
+  crpx_global_free (logger);
+  return s ? 1 : 0;
+}
