@@ -3,23 +3,23 @@
 | Program | Input | Output |
 | --- | --- | --- |
 | [dna-tree](dna-tree.md) | Aligned DNA | An unrooted tree with distance-based branch lengths |
-| [fit-branches](fit-branches.md) | One tree and aligned DNA or unordered characters | The same topology with lengths fitted by maximum likelihood |
+| [discrete-branches](discrete-branches.md) | Aligned DNA, or unordered characters with a starting tree | An unrooted tree from likelihood search and distances between topologies |
 
 ## From an alignment to a fitted tree
 
-[Install both programs](https://github.com/leomrtns/curupixa-apps#build-and-run) or build either independently using its guide. Run the commands from the repository root. Use the first 16 genomes in file order to keep this example small. Retain all 9,460 columns, including gaps and constant sites.
+[Install the programs](https://github.com/leomrtns/curupixa-apps#build-and-run) or build either independently using its guide. Run the commands from the repository root. Use the first 16 genomes in file order to keep this example small. Retain all 9,460 columns, including gaps and constant sites.
 
 ```bash
 # Extract whole FASTA records, including any wrapped sequence lines.
 gzip -cd data/70s-resolution/16S23S5S_consensus.fasta.gz |
   awk '/^>/ {n++} n <= 16' > sample.fa
 
-# Infer the topology once. Compare two ways to estimate its lengths.
-dna-tree sample.fa > start.nwk
-fit-branches --mode compare --points 32 sample.fa start.nwk > fitted.nwk
+# Each likelihood search can change both topology and lengths.
+# Neighbour joining supplies the initial tree inside the program.
+discrete-branches --mode compare --points 8 sample.fa > fitted.nwk
 ```
 
-Open `fitted.nwk` in a Newick tree viewer. The terminal shows the fit for each method and which one produced this tree. Both programs write a single tree to standard output and diagnostics to standard error. A non-zero exit status signals failure. Use `--help` for command syntax.
+Open `fitted.nwk` in a Newick tree viewer. The terminal reports how many rearrangements each search accepted, the distances between trees and which tree was saved. Both programs write a single tree to standard output and diagnostics to standard error. A non-zero exit status signals failure. Use `--help` for command syntax.
 
 ## Choose a test input
 

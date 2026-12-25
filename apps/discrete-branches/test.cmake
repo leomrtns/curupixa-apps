@@ -1,6 +1,6 @@
 # Run each command in the build directory. A failed fit must leave stdout empty.
 function(check rc_expected pattern)
-  execute_process(COMMAND "${tool}" ${ARGN}
+  execute_process(COMMAND "${tool}" ${operation} ${ARGN}
     RESULT_VARIABLE rc OUTPUT_VARIABLE tree ERROR_VARIABLE log)
   if(NOT rc EQUAL rc_expected OR NOT log MATCHES "${pattern}" OR (rc AND tree) OR (NOT rc AND NOT tree))
     message(FATAL_ERROR "Unexpected result from ${ARGN}\n${log}${tree}")
@@ -9,6 +9,7 @@ function(check rc_expected pattern)
   set(log "${log}" PARENT_SCOPE)
 endfunction()
 
+set(operation --fixed)
 # One difference in four sites gives the JC69 optimum -3/4 log(2/3).
 # The two root branches divide this path in the starting ratio 2:3.
 file(WRITE pair.fa ">A\nAAAA\n>B\nAAAT\n")
@@ -57,3 +58,45 @@ check(1 "matching labels" pair.fa wrong.nwk)
 check(1 "No column" disjoint.fa pair.nwk)
 check(1 "absent from --states" --states 01 pair.fa pair.nwk)
 check(2 "Usage" --min 1 --max 0.1 pair.fa pair.nwk)
+
+# Search a deliberately incorrect AC|BD split with the storage root
+# either on that edge or at a degree-three vertex. Both methods must
+# change the topology. The external reference has permuted labels.
+unset(operation)
+file(WRITE split.fa ">A\nAAAAAAAGGGGA\n>B\nAAAAAAAGGGGT\n>C\nGGGGGGGAAAAC\n>D\nGGGGGGGAAAAG\n")
+file(WRITE initial.nwk "[&U] ((A:0.04,C:0.04):0.2,(B:0.04,D:0.04):0.2);\n")
+file(WRITE vertex.nwk "[&U] ((A:0.04,C:0.04):0.4,B:0.04,D:0.04);\n")
+file(WRITE reference.nwk "[&U] (D,C,(B,A));\n")
+foreach(start initial.nwk vertex.nwk)
+  check(0 "distance=reference_start rf=2" --reference reference.nwk --mode compare --points 4 split.fa ${start})
+  foreach(method grid full)
+    if(NOT log MATCHES "distance=reference_${method} rf=0" OR
+       NOT log MATCHES "distance=start_${method} rf=2 quartet_disagreements=1")
+      message(FATAL_ERROR "Expected AC|BD to become AB|CD\n${log}${tree}")
+    endif()
+  endforeach()
+endforeach()
+check(0 "selected=grid" --mode grid --points 4 split.fa vertex.nwk)
+file(WRITE exchanged.nwk "${tree}")
+check(0 "selected=full logL=-42[.]582129" --fixed --rounds 0 split.fa exchanged.nwk)
+check(0 "distance=start_full rf=2" --states 01 traits.fa vertex.nwk)
+check(0 "model=K80" --kappa 2 --mode compare split.fa initial.nwk)
+check(1 "binary unrooted" --states 01 traits.fa star.nwk)
+check(2 "Usage" --mode grid --points 9 split.fa)
+
+# A reproducible divergence from NJ. experiment.py simulate(seed=97,
+# tips=9, sites=80), moving the 52 constant sites to the front and
+# coding them all as A, which preserves likelihood under JC69.
+string(REPEAT "A" 52 a)
+file(WRITE nine.fa
+  ">T0\n${a}TTACCCCAACGAACTAGCTGCAAACTAG\n>T1\n${a}TATCCCCACCGAAATATCTTGGAAGAAC\n"
+  ">T2\n${a}TTACCCCACCGAAATATCTGCGAACAAG\n>T3\n${a}GTATAACGCCAATTTTAAGGCAAACCAG\n"
+  ">T4\n${a}TTACCCCACAGCAATATATGCGAACAAT\n>T5\n${a}TTACCCCACCGAAATATCTGCGAACAAG\n"
+  ">T6\n${a}TTATCCCACCGAAATATAGGCAAACAAG\n>T7\n${a}GTATACGGCCAATAAAAAGACAAACCTG\n"
+  ">T8\n${a}TAACCCCACCGAAATATCTGCGCGGATG\n")
+foreach(mode compare refine)
+  check(0 "distance=grid_full rf=2 quartet_disagreements=12 quartets=126" --mode ${mode} --points 4 nine.fa)
+  if(NOT log MATCHES "start=nj" OR NOT log MATCHES "start_grid rf=0" OR NOT log MATCHES "start_full rf=2")
+    message(FATAL_ERROR "Expected separate topology searches\n${log}${tree}")
+  endif()
+endforeach()

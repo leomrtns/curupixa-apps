@@ -1,3 +1,3 @@
 - [Curupixá applications](README.md)
   - [dna-tree](dna-tree.md)
-  - [fit-branches](fit-branches.md)
+  - [discrete-branches](discrete-branches.md)

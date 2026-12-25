@@ -4,4 +4,4 @@ include(CTest)
 
 # Each subdirectory also works as an independent source distribution.
 add_subdirectory(apps/dna-tree)
-add_subdirectory(apps/fit-branches)
+add_subdirectory(apps/discrete-branches)

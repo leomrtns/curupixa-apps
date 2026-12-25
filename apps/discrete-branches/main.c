@@ -1,7 +1,8 @@
 /* SPDX-License-Identifier: MIT
- * Fit lengths on a fixed topology. Keep file formats and model selection
- * here so fit.c can work entirely with Curupixá objects. */
+ * Run a likelihood topology search or retain a supplied topology.
+ * Keep file handling and comparisons separate from the optimiser. */
 #include "fit.h"
+#include <inttypes.h>
 #include <errno.h>
 #include <math.h>
 #include <stdio.h>
@@ -10,19 +11,22 @@
 
 typedef struct {
   fit_options fit;
-  const char *alphabet, *alignment, *tree;
+  const char *alphabet, *alignment, *tree, *reference;
   double kappa;
 } arguments;
 
 static void usage (FILE *out)
 {
   fprintf (out,
-    "Usage: fit-branches [options] alignment tree\n"
-    "Write one fitted Newick tree to stdout. Scores and warnings go to stderr.\n"
-    "  --mode full|grid|refine|compare   continuous (default), discrete, both in sequence,\n"
-    "                                    or independent fits with the higher score retained\n"
-    "  --points N     logarithmically spaced lengths for discrete fits (default 32)\n"
-    "  --rounds N     maximum rounds per fit (default 20, 0 to score starting lengths)\n"
+    "Usage: discrete-branches [options] alignment [starting-tree]\n"
+    "Search unrooted topologies from NJ or one supplied tree. Write Newick to stdout.\n"
+    "  --mode full|grid|compare|refine   continuous (default), discrete, independent searches,\n"
+    "                                    or a grid search followed by continuous search\n"
+    "  --points N     discrete lengths, 2 to 8 for topology search (default 8)\n"
+    "  --rounds N     limit per search (default 100, or 20 with --fixed)\n"
+    "  --patience N   stop after N rounds without a swap (minimum and default 2)\n"
+    "  --reference T  report distances to the tree in file T after searching\n"
+    "  --fixed        only fit supplied topology, allow 0 rounds to score its lengths\n"
     "  --min X        positive lower bound (default 1e-8)\n"
     "  --max X        upper bound (default 3 substitutions per site)\n"
     "  --kappa X      DNA transition/transversion rate ratio (default 1, JC69)\n"
@@ -49,11 +53,17 @@ static bool count (const char *text, size_t *value)
 
 static bool parse (int argc, char **argv, arguments *args)
 {
-  *args = (arguments){.fit = {FULL, 20, 32, 1e-8, 3}, .kappa = 1};
-  bool has_kappa = false, has_points = false;
+  *args = (arguments){.fit = {.rounds = 100, .points = 8, .patience = 2, .minimum = 1e-8, .maximum = 3}, .kappa = 1};
+  bool has_kappa = false, has_points = false, has_rounds = false;
   int i = 1;
-  for (; i + 3 < argc; i += 2) {
-    const char *key = argv[i], *v = argv[i + 1];
+  while (i < argc && !strncmp (argv[i], "--", 2)) {
+    const char *key = argv[i++];
+    if (!strcmp (key, "--fixed")) {
+      args->fit.fixed = true;
+      continue;
+    }
+    if (i == argc) return false;
+    const char *v = argv[i++];
     if (!strcmp (key, "--mode")) {
       if (!strcmp (v, "grid")) args->fit.mode = GRID;
       else if (!strcmp (v, "full")) args->fit.mode = FULL;
@@ -65,11 +75,16 @@ static bool parse (int argc, char **argv, arguments *args)
       if (!count (v, &args->fit.points) || args->fit.points < 2 ||
           args->fit.points > SIZE_MAX / sizeof (double)) return false;
     } else if (!strcmp (key, "--rounds")) {
+      has_rounds = true;
       if (!count (v, &args->fit.rounds)) return false;
+    } else if (!strcmp (key, "--patience")) {
+      if (!count (v, &args->fit.patience) || args->fit.patience < 2) return false;
     } else if (!strcmp (key, "--min")) {
       if (!number (v, &args->fit.minimum)) return false;
     } else if (!strcmp (key, "--max")) {
       if (!number (v, &args->fit.maximum)) return false;
+    } else if (!strcmp (key, "--reference")) {
+      args->reference = v;
     } else if (!strcmp (key, "--states")) {
       args->alphabet = v;
     } else if (!strcmp (key, "--kappa")) {
@@ -77,9 +92,16 @@ static bool parse (int argc, char **argv, arguments *args)
       if (!number (v, &args->kappa)) return false;
     } else return false;
   }
-  if (i + 2 != argc || !strncmp (argv[i], "--", 2) || !strncmp (argv[i + 1], "--", 2)) return false;
+  if (argc - i < 1 || argc - i > 2) return false;
   args->alignment = argv[i];
   args->tree = argv[i + 1];
+  if ((args->alphabet || args->fit.fixed) && !args->tree) return false;
+  if (args->tree && !strncmp (args->tree, "--", 2)) return false;
+  args->fit.k80 = args->kappa != 1;
+  if (args->fit.fixed) {
+    if (args->reference || args->fit.patience != 2) return false;
+    if (!has_rounds) args->fit.rounds = 20;
+  } else if (!args->fit.rounds || args->fit.points > 8) return false;
   return args->fit.minimum < args->fit.maximum && !(args->alphabet && has_kappa)
          && !(has_points && args->fit.mode == FULL);
 }
@@ -152,11 +174,101 @@ static crpx_status check_overlap (const crpx_character_data *data, crpx_global_t
   return CRPX_OK;
 }
 
+static crpx_status read_tree (const char *path, crpx_tree_space **space, crpx_global_t logger)
+{
+  size_t offset = 0;
+  crpx_status st = crpx_tree_space_read_file (path, space, &offset);
+  if (st) crpx_logger_error (logger, "Cannot read %s at byte %zu (%s)", path, offset, crpx_status_string (st));
+  else if (crpx_tree_space_size (*space) != 1) {
+    crpx_logger_error (logger, "Expected one tree in %s, found %zu", path, crpx_tree_space_size (*space));
+    st = CRPX_ERROR_INVALID_ARGUMENT;
+  }
+  return st;
+}
+
+/* Start once from ordinary neighbour joining. Corrected pairwise
+ * distances omit ambiguity. The likelihood itself keeps ambiguity sets. */
+static crpx_status neighbour_joining (const crpx_alignment *a, crpx_tree **tree, crpx_global_t logger)
+{
+  size_t n = crpx_alignment_taxa (a);
+  const char **names = calloc (n, sizeof (*names));
+  if (!names) return CRPX_ERROR_ALLOCATION;
+  for (size_t i = 0; i < n; ++i) names[i] = crpx_alignment_name (a, i);
+  crpx_distance_matrix_t matrix = NULL;
+  crpx_status st = crpx_alignment_distance_matrix (a, CRPX_DISTANCE_JC69, &matrix);
+  if (!st) st = crpx_tree_neighbour_joining (matrix, names, false, tree);
+  if (st) crpx_logger_error (logger, "Cannot initialise NJ. Check pairwise overlap and saturation or supply a tree");
+  else fprintf (stderr, "start=nj distance=jc69\n");
+  crpx_distance_matrix_free (matrix);
+  free (names);
+  return st;
+}
+
+/* Both statistics ignore rooting and branch lengths. Match by taxon
+ * name even when an external reference uses a different tip order. */
+static crpx_status compare_trees (const crpx_character_data *data, const char *label,
+                                  const crpx_tree *a, const crpx_tree *b)
+{
+  size_t rf, n = crpx_character_data_taxa (data);
+  crpx_status st = crpx_tree_rf_distance (a, b, false, &rf);
+  if (st) return st;
+  fprintf (stderr, "distance=%s rf=%zu", label, rf);
+  /* Exhaustive enumeration costs choose(n,4). Keep reporting cheaper
+   * than the search on large trees and always give the split distance. */
+  if (n > 200) {
+    fprintf (stderr, " quartets=skipped_above_200_tips\n");
+    return CRPX_OK;
+  }
+  crpx_node_id *tips = calloc (2 * n, sizeof (*tips));
+  if (!tips) return CRPX_ERROR_ALLOCATION;
+  crpx_quartet_counts counts;
+  st = crpx_character_data_map_tips (data, a, tips, n);
+  if (!st) st = crpx_character_data_map_tips (data, b, tips + n, n);
+  if (!st) st = crpx_tree_quartet_distance (a, tips, b, tips + n, n, &counts);
+  free (tips);
+  if (!st) fprintf (stderr, " quartet_disagreements=%" PRIu64 " quartets=%" PRIu64,
+                    crpx_quartet_disagreements (&counts), counts.total);
+  fprintf (stderr, "\n");
+  return st;
+}
+
+static crpx_status searches (const arguments *args, const crpx_character_data *data,
+                             const crpx_substitution_model *model, const crpx_tree *start,
+                             const crpx_tree *reference, crpx_global_t logger, crpx_tree **result)
+{
+  fit_mode mode = args->fit.mode;
+  crpx_tree *grid = NULL, *full = NULL;
+  double grid_ll = 0, full_ll = 0;
+  crpx_status st = CRPX_OK;
+  if (mode != FULL)
+    st = search_topology (start, data, model, &args->fit, true, logger, &grid, &grid_ll);
+  /* Only refinement inherits a topology. Comparison starts independent
+   * searches. Never expose a reference tree to the optimiser. */
+  if (!st && mode != GRID)
+    st = search_topology (mode == REFINE ? grid : start, data, model, &args->fit, false, logger, &full, &full_ll);
+  if (!st && grid) st = compare_trees (data, "start_grid", start, grid);
+  if (!st && full) st = compare_trees (data, "start_full", start, full);
+  if (!st && grid && full) st = compare_trees (data, "grid_full", grid, full);
+  if (!st && reference) st = compare_trees (data, "reference_start", reference, start);
+  if (!st && reference && grid) st = compare_trees (data, "reference_grid", reference, grid);
+  if (!st && reference && full) st = compare_trees (data, "reference_full", reference, full);
+  if (!st) {
+    bool use_grid = mode == GRID || (mode == COMPARE && grid_ll > full_ll);
+    fprintf (stderr, "selected=%s logL=%.12f\n", use_grid ? "grid" : "full", use_grid ? grid_ll : full_ll);
+    *result = use_grid ? grid : full;
+    if (use_grid) grid = NULL;
+    else full = NULL;
+  }
+  crpx_tree_free (grid);
+  crpx_tree_free (full);
+  return st;
+}
+
 static crpx_status read_data (const arguments *args, crpx_character_data **out,
-                              crpx_substitution_model **model)
+                              crpx_substitution_model **model, crpx_tree **nj, crpx_global_t logger)
 {
   crpx_alignment *a = NULL;
-  crpx_status s = crpx_alignment_read (args->alignment, false, &a);
+  crpx_status s = crpx_alignment_read (args->alignment, !args->tree, &a);
   if (s) return s;
   if (!crpx_alignment_is_aligned (a) || crpx_alignment_taxa (a) < 2 || !crpx_alignment_sites (a)) {
     fprintf (stderr, "Supply at least two non-empty rows of equal width.\n");
@@ -171,6 +283,7 @@ static crpx_status read_data (const arguments *args, crpx_character_data **out,
     if (!s && args->kappa == 1) s = crpx_substitution_model_poisson (4, model);
     else if (!s) s = crpx_substitution_model_hky ((double[]){1, 1, 1, 1}, args->kappa, model);
   }
+  if (!s && !args->tree) s = neighbour_joining (a, nj, logger);
   crpx_alignment_free (a);
   return s;
 }
@@ -179,11 +292,10 @@ static crpx_status analyse (const arguments *args, crpx_global_t logger)
 {
   crpx_character_data *data = NULL;
   crpx_substitution_model *model = NULL;
-  crpx_tree_space *space = NULL;
-  crpx_tree *tree = NULL;
+  crpx_tree_space *space = NULL, *reference = NULL;
+  crpx_tree *tree = NULL, *nj = NULL;
   char *newick = NULL;
-  size_t offset = 0;
-  crpx_status s = read_data (args, &data, &model);
+  crpx_status s = read_data (args, &data, &model, &nj, logger);
   if (s) {
     crpx_logger_error (logger, "Check alignment %s, alphabet and model (%s)", args->alignment, crpx_status_string (s));
     if (s == CRPX_ERROR_UNSUPPORTED)
@@ -196,27 +308,22 @@ static crpx_status analyse (const arguments *args, crpx_global_t logger)
       crpx_logger_error (logger, "Insufficient memory to check overlap in %s", args->alignment);
     goto done;
   }
-  s = crpx_tree_space_read_file (args->tree, &space, &offset);
-  if (s) {
-    crpx_logger_error (logger, "Cannot read %s at byte %zu (%s)", args->tree, offset, crpx_status_string (s));
-    goto done;
-  }
-  if (crpx_tree_space_size (space) != 1) {
-    crpx_logger_error (logger, "Expected one tree in %s, found %zu", args->tree, crpx_tree_space_size (space));
-    s = CRPX_ERROR_INVALID_ARGUMENT;
-    goto done;
-  }
+  if (args->tree) s = read_tree (args->tree, &space, logger);
+  if (!s && args->reference) s = read_tree (args->reference, &reference, logger);
+  if (s) goto done;
   fprintf (stderr, "taxa=%zu sites=%zu patterns=%zu model=%s", crpx_character_data_taxa (data),
            crpx_character_data_sites (data), crpx_character_data_patterns (data),
            args->alphabet ? "Mk" : (args->kappa == 1 ? "JC69" : "K80"));
   if (args->alphabet) fprintf (stderr, " states=%s\n", args->alphabet);
   else fprintf (stderr, " kappa=%.9g\n", args->kappa);
 
-  /* space owns the input tree. The output remains private until every
-   * likelihood calculation and the final serialisation have succeeded. */
-  s = fit_branches (crpx_tree_space_get (space, 0), data, model, &args->fit, logger, &tree);
+  const crpx_tree *start = nj ? nj : crpx_tree_space_get (space, 0);
+  const crpx_tree *target = reference ? crpx_tree_space_get (reference, 0) : NULL;
+  if (args->fit.fixed) s = fit_branches (start, data, model, &args->fit, logger, &tree);
+  else s = searches (args, data, model, start, target, logger, &tree);
   if (s) {
-    crpx_logger_error (logger, "Cannot fit lengths on %s (%s)", args->tree, crpx_status_string (s));
+    crpx_logger_error (logger, "Tree analysis failed (%s). Check tip names, branch bounds and the tree shape",
+                       crpx_status_string (s));
     goto done;
   }
   s = crpx_tree_to_newick (tree, &newick);
@@ -225,7 +332,9 @@ static crpx_status analyse (const arguments *args, crpx_global_t logger)
 done:
   crpx_tree_string_free (newick);
   crpx_tree_free (tree);
+  crpx_tree_free (nj);
   crpx_tree_space_free (space);
+  crpx_tree_space_free (reference);
   crpx_character_data_free (data);
   crpx_substitution_model_free (model);
   return s;

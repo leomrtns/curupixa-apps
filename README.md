@@ -3,7 +3,7 @@
 | Program | Result | Independent source directory |
 | --- | --- | --- |
 | [dna-tree](docs/dna-tree.md) | Infer an unrooted tree from aligned DNA with BioNJ or neighbour joining. | [apps/dna-tree](apps/dna-tree/) |
-| [fit-branches](docs/fit-branches.md) | Estimate branch lengths on a supplied tree by maximum likelihood. Compare continuous and discrete lengths using DNA or categorical observations. | [apps/fit-branches](apps/fit-branches/) |
+| [discrete-branches](docs/discrete-branches.md) | Search for an unrooted maximum-likelihood tree. Compare the topologies found with continuous or discrete branch lengths. | [apps/discrete-branches](apps/discrete-branches/) |
 
 ## Build and run
 
