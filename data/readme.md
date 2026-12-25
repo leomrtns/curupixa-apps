@@ -1,7 +1,10 @@
-# enterobacterales and lactobacillales 
-. downloaded from OMA database, following instructions and scripts from https://github.com/leomrtns/genefam-dist
-. we have the 3di (3D structure information, looks like protein but it's not, it's a nominal variable) and amino acid
-alignments (with masonfold).
-. only a few gene families (root hogs) are represented, the `families.tsv` file has info on all downloaded families
-(that is much more than wha twe have)
-. The species name needs a translation table to match the OMA species (which ar ethe five first chars in sequence name)
+# OMA data
+
+Use [alignments.tsv](alignments.tsv) to find a family and [genomes.tsv](genomes.tsv) to translate the first five characters of a sequence identifier. The [data guide](../docs/README.md) explains the columns, sources and examples.
+
+| Directory | Paired amino-acid and 3Di alignments | 3Di only |
+| --- | ---: | ---: |
+| [enterobacterales_oma](enterobacterales_oma/) | 43 | 0 |
+| [lactobacillales_oma](lactobacillales_oma/) | 48 | 1 |
+
+Paths in `alignments.tsv` start here in `data/`. Each directory retains the original `families.tsv` download manifest, which also lists families and intermediate files outside this collection. The compressed FASTA files retain their original names and sequence identifiers.

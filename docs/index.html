@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Curupixá applications · Data guide</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@4.13.1/lib/themes/vue.css">
+  <style>
+    :root { --theme-color: #087153; }
+    .sidebar .sidebar-nav li, .sidebar .sidebar-nav li a, .sidebar .sidebar-nav li.active > a {
+      font-weight: 400;
+      white-space: normal;
+      line-height: 1.5;
+    }
+    .sidebar .sidebar-nav li.active > a { text-decoration: underline; }
+    .markdown-section { overflow-wrap: anywhere; }
+    .markdown-section :not(pre) > code { color: #904314; }
+    .markdown-section table { overflow-x: auto; }
+    .markdown-section :is(td, th) { text-align: left; vertical-align: top; }
+    @media (max-width: 768px) {
+      .markdown-section { max-width: 97%; }
+      .markdown-section :is(td, th) { min-width: 7em; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app">Loading the data guide…</div>
+  <script>
+    window.$docsify = {
+      name: 'Curupixá applications',
+      repo: 'leomrtns/curupixa-apps',
+      maxLevel: 2,
+      auto2top: true
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4.13.1/lib/docsify.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-bash.min.js"></script>
+</body>
+</html>

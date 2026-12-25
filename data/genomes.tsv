@@ -1,0 +1,369 @@
+genome_code	scientific_name	dataset	alignments	records	uniprot_taxid	oma_archive_code	oma_archive_taxid
+ACTP2	Actinobacillus pleuropneumoniae serotype 5b (strain L20)	enterobacterales_oma	40	160	416269	ACTP2	416269
+ACTP7	Actinobacillus pleuropneumoniae serotype 7 (strain AP76)	enterobacterales_oma	40	166	537457	ACTP7	537457
+ACTPJ	Actinobacillus pleuropneumoniae serotype 3 (strain JL03)	enterobacterales_oma	40	158	434271	ACTPJ	434271
+ACTSZ	Actinobacillus succinogenes (strain ATCC 55618 / DSM 22257 / CCUG 43843 / 130Z)	enterobacterales_oma	40	193	339671	ACTSZ	339671
+AERHH	Aeromonas hydrophila subsp. hydrophila (strain ATCC 7966 / DSM 30187 / BCRC 13018 / CCUG 14551 / JCM 1027 / KCTC 2358 / NCIMB 9240 / NCTC 8049)	enterobacterales_oma	43	369	380703	AERHH	380703
+AERS4	Aeromonas salmonicida (strain A449)	enterobacterales_oma	43	338	382245	AERS4	382245
+AERUA	Aerococcus urinae (strain CCUG 59500 / ACS-120-V-Col10a)	lactobacillales_oma	48	215	2976812	AERUA	866775
+AERVB	Aeromonas veronii (strain B565)	enterobacterales_oma	43	347	998088	AERVB	998088
+AGGAD	Aggregatibacter actinomycetemcomitans serotype C (strain D11S-1)	enterobacterales_oma	38	165	668336	AGGAD	668336
+AGGAN	Aggregatibacter aphrophilus (strain NJ8700)	enterobacterales_oma	40	159	634176	AGGAN	634176
+ALIF1	Aliivibrio fischeri (strain ATCC 700601 / ES114)	enterobacterales_oma	43	312	312309	ALIF1	312309
+ALIFM	Aliivibrio fischeri (strain MJ11)	enterobacterales_oma	43	316	388396	ALIFM	388396
+ALISL	Aliivibrio salmonicida (strain LFI1238)	enterobacterales_oma	43	291	316275	ALISL	316275
+ALTMB	Alteromonas macleodii (strain Balearic Sea AD45)	enterobacterales_oma	39	302	1004787	ALTMB	1004787
+ALTMD	Alteromonas mediterranea (strain DSM 17117 / CIP 110805 / LMG 28347 / Deep ecotype)	enterobacterales_oma	40	280	1774373	ALTMD	1774373
+ALTME	Alteromonas macleodii (strain English Channel 673)	enterobacterales_oma	41	309	1004788	ALTME	1004788
+ALTMS	Alteromonas macleodii (strain Black Sea 11)	enterobacterales_oma	39	289	1004785	ALTMS	1004785
+ALTNA	Alteromonas naphthalenivorans	enterobacterales_oma	41	319	715451	ALTNA	715451
+AVIPA	Avibacterium paragallinarum	enterobacterales_oma	39	168	728	AVIPA	728
+BAUCH	Baumannia cicadellinicola subsp. Homalodisca coagulata	enterobacterales_oma	22	46	374463	BAUCH	374463
+CARS1	Carnobacterium sp. (strain 17-4)	lactobacillales_oma	48	310	208596	CARS1	208596
+CITK8	Citrobacter koseri (strain ATCC BAA-895 / CDC 4225-83 / SGSC4696)	enterobacterales_oma	42	378	290338	CITK8	290338
+CITRI	Citrobacter rodentium (strain ICC168)	enterobacterales_oma	42	374	637910	CITRI	637910
+COLP3	Colwellia psychrerythraea (strain 34H / ATCC BAA-681)	enterobacterales_oma	41	382	167879	COLP3	167879
+CROS8	Cronobacter sakazakii (strain ATCC BAA-894)	enterobacterales_oma	43	329	290339	CROS8	290339
+CROTZ	Cronobacter turicensis (strain DSM 18703 / CCUG 55852 / LMG 23827 / z3032)	enterobacterales_oma	43	354	693216	CROTZ	693216
+DICC1	Dickeya chrysanthemi (strain Ech1591)	enterobacterales_oma	41	358	561229	DICC1	561229
+DICD3	Dickeya dadantii (strain 3937)	enterobacterales_oma	41	394	198628	DICD3	198628
+DICZ5	Dickeya zeae (strain Ech586)	enterobacterales_oma	41	399	590409	DICZ5	590409
+ECO10	Escherichia coli O103:H2 (strain 12009 / EHEC)	enterobacterales_oma	43	364	585395	ECO10	585395
+ECO1A	Escherichia coli O111:H- (strain 11128 / EHEC)	enterobacterales_oma	43	366	585396	ECO1A	585396
+ECO1E	Escherichia coli O104:H4 (strain 2009EL-2071)	enterobacterales_oma	43	363	1133853	ECO1E	1133853
+ECO24	Escherichia coli O139:H28 (strain E24377A / ETEC)	enterobacterales_oma	43	358	331111	ECO24	331111
+ECO26	Escherichia coli O26:H11 (strain 11368 / EHEC)	enterobacterales_oma	43	366	573235	ECO26	573235
+ECO27	Escherichia coli O127:H6 (strain E2348/69 / EPEC)	enterobacterales_oma	43	344	574521	ECO27	574521
+ECO44	Escherichia coli O44:H18 (strain 042 / EAEC)	enterobacterales_oma	43	352	216592	ECO44	216592
+ECO45	Escherichia coli O45:K1 (strain S88 / ExPEC)	enterobacterales_oma	43	369	585035	ECO45	585035
+ECO55	Escherichia coli (strain 55989 / EAEC)	enterobacterales_oma	43	362	585055	ECO55	585055
+ECO57	Escherichia coli O157:H7	enterobacterales_oma	43	366	83334	ECO57	155864
+ECO5E	Escherichia coli O157:H7 (strain EC4115 / EHEC)	enterobacterales_oma	43	361	444450	ECO5E	444450
+ECO5T	Escherichia coli O157:H7 (strain TW14359 / EHEC)	enterobacterales_oma	43	364	544404	ECO5T	544404
+ECO7I	Escherichia coli O7:K1 (strain IAI39 / ExPEC)	enterobacterales_oma	43	363	585057	ECO7I	585057
+ECO81	Escherichia coli O81 (strain ED1a)	enterobacterales_oma	43	367	585397	ECO81	585397
+ECO8A	Escherichia coli O8 (strain IAI1)	enterobacterales_oma	43	357	585034	ECO8A	585034
+ECO8N	Escherichia coli O83:H1 (strain NRG 857C / AIEC)	enterobacterales_oma	43	366	685038	ECO8N	685038
+ECOAB	Escherichia coli OR:K5:H- (strain ABU 83972)	enterobacterales_oma	43	373	655817	ECOAB	655817
+ECOBB	Escherichia coli (strain B / BL21)	enterobacterales_oma	43	348	511693	ECOBB	511693
+ECOBD	Escherichia coli (strain B / BL21-DE3)	enterobacterales_oma	43	351	469008	ECOBD	469008
+ECOBR	Escherichia coli (strain B / REL606)	enterobacterales_oma	43	354	413997	ECOBR	413997
+ECOBW	Escherichia coli (strain K12 / MC4100 / BW2952)	enterobacterales_oma	43	348	595496	ECOBW	595496
+ECOC1	Escherichia coli (strain 'clone D i14')	enterobacterales_oma	43	371	885275	ECOC1	885275
+ECOC2	Escherichia coli (strain 'clone D i2')	enterobacterales_oma	43	371	885276	ECOC2	885276
+ECOCB	Escherichia coli O55:H7 (strain CB9615 / EPEC)	enterobacterales_oma	43	363	701177	ECOCB	701177
+ECODH	Escherichia coli (strain K12 / DH10B)	enterobacterales_oma	43	340	316385	ECODH	316385
+ECOH1	Escherichia coli O78:H11 (strain H10407 / ETEC)	enterobacterales_oma	43	359	316401	ECOH1	316401
+ECOHS	Escherichia coli O9:H4 (strain HS)	enterobacterales_oma	43	350	331112	ECOHS	331112
+ECOK1	Escherichia coli O1:K1 / APEC	enterobacterales_oma	43	372	405955	ECOK1	405955
+ECOKI	Escherichia coli O18:K1:H7 (strain IHE3034 / ExPEC)	enterobacterales_oma	43	359	714962	ECOKI	714962
+ECOKO	Escherichia coli (strain ATCC 55124 / KO11FL)	enterobacterales_oma	43	356	595495	ECOKO	595495
+ECOL5	Escherichia coli O6:K15:H31 (strain 536 / UPEC)	enterobacterales_oma	43	361	362663	ECOL5	362663
+ECOL6	Escherichia coli O6:H1 (strain CFT073 / ATCC 700928 / UPEC)	enterobacterales_oma	43	376	199310	ECOL6	199310
+ECOLC	Escherichia coli (strain ATCC 8739 / DSM 1576 / NBRC 3972 / NCIMB 8545 / WDCM 00012 / Crooks)	enterobacterales_oma	43	358	481805	ECOLC	481805
+ECOLI	Escherichia coli (strain K12)	enterobacterales_oma	43	353	83333	ECOLI	511145
+ECOLU	Escherichia coli O17:K52:H18 (strain UMN026 / ExPEC)	enterobacterales_oma	43	372	585056	ECOLU	585056
+ECOLW	Escherichia coli (strain ATCC 9637 / CCM 2024 / DSM 1116 / LMG 11080 / NBRC 13500 / NCIMB 8666 / NRRL B-766 / W)	enterobacterales_oma	43	359	566546	ECOLW	566546
+ECOLX	Escherichia coli	enterobacterales_oma	43	349	562	ECOLX	1040638
+ECOS5	Escherichia coli O150:H5 (strain SE15)	enterobacterales_oma	43	370	431946	ECOS5	431946
+ECOSE	Escherichia coli (strain SE11)	enterobacterales_oma	43	366	409438	ECOSE	409438
+ECOSM	Escherichia coli (strain SMS-3-5 / SECEC)	enterobacterales_oma	43	376	439855	ECOSM	439855
+ECOUM	Escherichia coli (strain UM146)	enterobacterales_oma	43	369	869729	ECOUM	869729
+ECOUT	Escherichia coli (strain UTI89 / UPEC)	enterobacterales_oma	43	372	364106	ECOUT	364106
+EDWI9	Edwardsiella ictaluri (strain 93-146)	enterobacterales_oma	42	241	634503	EDWI9	634503
+EDWTE	Edwardsiella tarda (strain EIB202)	enterobacterales_oma	42	261		EDWTE	498217
+EDWTF	Edwardsiella tarda (strain FL6-60)	enterobacterales_oma	42	264	718251	EDWTF	718251
+ENT38	Enterobacter sp. (strain 638)	enterobacterales_oma	43	390	399742	ENT38	399742
+ENTAL	Enterobacter asburiae (strain LF7a)	enterobacterales_oma	43	425	640513	ENTAL	640513
+ENTBF	Enterobacteriaceae bacterium (strain FGI 57)	enterobacterales_oma	43	395	693444	ENTBF	693444
+ENTCC	Enterobacter cloacae subsp. cloacae (strain ATCC 13047 / DSM 30054 / NBRC 13535 / NCTC 10005 / WDCM 00083 / NCDC 279-56)	enterobacterales_oma	43	433	716541	ENTCC	716541
+ENTF6	Enterococcus faecalis (strain 62)	lactobacillales_oma	49	296	936153	ENTF6	936153
+ENTFA	Enterococcus faecalis (strain ATCC 700802 / V583)	lactobacillales_oma	48	299	226185	ENTFA	226185
+ENTFD	Enterococcus faecium (strain ATCC BAA-472 / TX0016 / DO)	lactobacillales_oma	49	313	333849	ENTFD	333849
+ENTFO	Enterococcus faecalis (strain ATCC 47077 / OG1RF)	lactobacillales_oma	48	284	474186	ENTFO	474186
+ENTFU	Enterococcus faecium (strain Aus0004)	lactobacillales_oma	49	303	1155766	ENTFU	1155766
+ENTI1	Enterococcus italicus (strain DSM 15952 / CCUG 50447 / LMG 22039 / TP 1.5)	lactobacillales_oma	49	279	888064	ENTI1	888064
+ENTLS	Enterobacter lignolyticus (strain SCF1)	enterobacterales_oma	43	405	701347	ENTLS	701347
+ENTTH	Enterococcus thailandicus	lactobacillales_oma	49	287	417368	ENTTH	417368
+ERWAC	Erwinia amylovora (strain CFBP1430)	enterobacterales_oma	41	235	665029	ERWAC	665029
+ERWAE	Erwinia amylovora (strain ATCC 49946 / CCPPB 0273 / Ea273 / 27-3)	enterobacterales_oma	42	237	716540	ERWAE	716540
+ERWBE	Erwinia billingiae (strain Eb661)	enterobacterales_oma	43	484	634500	ERWBE	634500
+ERWP6	Erwinia pyrifoliae (strain DSM 12163 / CIP 106111 / Ep16/96)	enterobacterales_oma	41	233	644651	ERWP6	644651
+ERWPE	Erwinia pyrifoliae (strain DSM 12162 / Ep1/96)	enterobacterales_oma	41	233	634499	ERWPE	634499
+ERWSE	Erwinia sp. (strain Ejp617)	enterobacterales_oma	41	231	215689	ERWSE	215689
+ERWT9	Erwinia tasmaniensis (strain DSM 17950 / CFBP 7177 / CIP 109463 / NCPPB 4357 / Et1/99)	enterobacterales_oma	41	261	465817	ERWT9	465817
+ESCF3	Escherichia fergusonii (strain ATCC 35469 / DSM 13698 / CCUG 18766 / IAM 14443 / JCM 21226 / LMG 7866 / NBRC 102419 / NCTC 12128 / CDC 0568-73)	enterobacterales_oma	43	342	585054	ESCF3	585054
+FERBD	Ferrimonas balearica (strain DSM 9799 / CCM 4581 / KCTC 23876 / PAT)	enterobacterales_oma	43	306	550540	FERBD	550540
+FRUST	Fructilactobacillus sanfranciscensis (strain TMW 1.1304)	lactobacillales_oma	40	132	714313	LACSM	714313
+GALAU	Gallibacterium anatis (strain UMN179)	enterobacterales_oma	40	192	1005058	GALAU	1005058
+GLAP5	Glaesserella parasuis serovar 5 (strain SH0165)	enterobacterales_oma	39	142	557723	HAEPS	557723
+HAEDU	Haemophilus ducreyi (strain 35000HP / ATCC 700724)	enterobacterales_oma	33	87	233412	HAEDU	233412
+HAEI1	Haemophilus influenzae (strain 10810)	enterobacterales_oma	39	144	862964	HAEI1	862964
+HAEI2	Haemophilus influenzae (strain R2846 / 12)	enterobacterales_oma	40	138	262727	HAEI2	262727
+HAEI6	Haemophilus influenzae (strain R2866)	enterobacterales_oma	39	143	262728	HAEI6	262728
+HAEI8	Haemophilus influenzae (strain 86-028NP)	enterobacterales_oma	39	137	281310	HAEI8	281310
+HAEIE	Haemophilus influenzae (strain PittEE)	enterobacterales_oma	38	125	374930	HAEIE	374930
+HAEIG	Haemophilus influenzae (strain PittGG)	enterobacterales_oma	38	114	374931	HAEIG	374931
+HAEIN	Haemophilus influenzae (strain ATCC 51907 / DSM 11121 / KW20 / Rd)	enterobacterales_oma	39	140	71421	HAEIN	71421
+HAEP3	Haemophilus parainfluenzae (strain T3T1)	enterobacterales_oma	40	141	862965	HAEP3	862965
+HAES1	Haemophilus somnus (strain 129Pt)	enterobacterales_oma	39	143		HAES1	205914
+HAMD5	Hamiltonella defensa subsp. Acyrthosiphon pisum (strain 5AT)	enterobacterales_oma	29	73	572265	HAMD5	572265
+HISS2	Histophilus somni (strain 2336)	enterobacterales_oma	40	156	228400	HISS2	228400
+IDILO	Idiomarina loihiensis (strain ATCC BAA-735 / DSM 15497 / L2-TR)	enterobacterales_oma	38	188	283942	IDILO	283942
+KANKD	Kangiella koreensis (strain DSM 16069 / JCM 12317 / KCTC 12182 / SW-125)	enterobacterales_oma	36	168	523791	KANKD	523791
+KLEAK	Klebsiella aerogenes (strain ATCC 13048 / DSM 30053 / CCUG 1429 / JCM 1235 / KCTC 2190 / NBRC 13534 / NCIMB 10102 / NCTC 10006 / CDC 819-56)	enterobacterales_oma	43	461	1028307	KLEAK	1028307
+KLEOK	Klebsiella oxytoca (strain ATCC 8724 / DSM 4798 / JCM 20051 / NBRC 3318 / NRRL B-199 / KCTC 1686)	enterobacterales_oma	43	551		KLEOK	1006551
+KLEP3	Klebsiella pneumoniae (strain 342)	enterobacterales_oma	43	547	507522	KLEP3	507522
+KLEP7	Klebsiella pneumoniae subsp. pneumoniae (strain ATCC 700721 / MGH 78578)	enterobacterales_oma	43	493	272620	KLEP7	272620
+KLEPH	Klebsiella pneumoniae subsp. pneumoniae (strain HS11286)	enterobacterales_oma	43	480	1125630	KLEPH	1125630
+KLEVT	Klebsiella variicola (strain At-22)	enterobacterales_oma	43	535	640131	KLEVT	640131
+LACAC	Lactobacillus acidophilus (strain ATCC 700396 / NCK56 / N2 / NCFM)	lactobacillales_oma	49	243	272621	LACAC	272621
+LACAL	Lactobacillus amylovorus (strain GRL 1118)	lactobacillales_oma	48	235	695562	LACAL	695562
+LACAR	Lactobacillus amylovorus (strain GRL 1112)	lactobacillales_oma	49	227	695560	LACAR	695560
+LACCD	Lacticaseibacillus casei (strain BD-II)	lactobacillales_oma	49	325	998820	LACCD	998820
+LACCS	Lactobacillus crispatus (strain ST1)	lactobacillales_oma	48	242	748671	LACCS	748671
+LACD2	Lactobacillus delbrueckii subsp. bulgaricus (strain 2038)	lactobacillales_oma	47	188	353496	LACD2	353496
+LACDA	Lactobacillus delbrueckii subsp. bulgaricus (strain ATCC 11842 / DSM 20081 / BCRC 10696 / JCM 1002 / NBRC 13953 / NCIMB 11778 / NCTC 12712 / WDCM 00102 / Lb 14)	lactobacillales_oma	48	187	390333	LACDA	390333
+LACDB	Lactobacillus delbrueckii subsp. bulgaricus (strain ATCC BAA-365 / Lb-18)	lactobacillales_oma	46	168	321956	LACDB	321956
+LACDN	Lactobacillus delbrueckii subsp. bulgaricus (strain ND02)	lactobacillales_oma	49	210	767455	LACDN	767455
+LACGA	Lactobacillus gasseri (strain ATCC 33323 / DSM 20243 / BCRC 14619 / CIP 102991 / JCM 1131 / KCTC 3163 / NCIMB 11718 / NCTC 13722 / AM63)	lactobacillales_oma	48	210	324831	LACGA	324831
+LACGL	Lactococcus garvieae (strain Lg2)	lactobacillales_oma	48	203	420890	LACGL	420890
+LACGT	Lactococcus garvieae (strain ATCC 49156 / DSM 6783 / JCM 8735 / NCIMB 13208 / YT-3)	lactobacillales_oma	48	202	420889	LACGT	420889
+LACH4	Lactobacillus helveticus (strain DPC 4571)	lactobacillales_oma	47	174	405566	LACH4	405566
+LACJF	Lactobacillus johnsonii (strain FI9785)	lactobacillales_oma	47	205	633699	LACJF	633699
+LACJO	Lactobacillus johnsonii (strain CNCM I-12250 / La1 / NCC 533)	lactobacillales_oma	46	219	257314	LACJO	257314
+LACKZ	Lactobacillus kefiranofaciens (strain ZW3)	lactobacillales_oma	48	212		LACKZ	1033837
+LACLA	Lactococcus lactis subsp. lactis (strain IL1403)	lactobacillales_oma	48	235	272623	LACLA	272623
+LACLK	Lactococcus lactis subsp. lactis (strain KF147)	lactobacillales_oma	49	274	684738	LACLK	684738
+LACLM	Lactococcus lactis subsp. cremoris (strain MG1363)	lactobacillales_oma	49	259	416870	LACLM	416870
+LACLN	Lactococcus lactis subsp. cremoris (strain NZ9000)	lactobacillales_oma	49	252	746361	LACLN	746361
+LACLS	Lactococcus lactis subsp. cremoris (strain SK11)	lactobacillales_oma	48	243	272622	LACLS	272622
+LACLV	Lactococcus lactis subsp. lactis (strain CV56)	lactobacillales_oma	49	243	929102	LACLV	929102
+LACP3	Lacticaseibacillus paracasei (strain ATCC 334 / BCRC 17002 / CCUG 31169 / CIP 107868 / KCTC 3260 / NRRL B-441)	lactobacillales_oma	49	287	321967	LACP3	321967
+LACPJ	Lactiplantibacillus plantarum (strain JDM1)	lactobacillales_oma	48	355	644042	LACPJ	644042
+LACPL	Lactiplantibacillus plantarum (strain ATCC BAA-793 / NCIMB 8826 / WCFS1)	lactobacillales_oma	49	370	220668	LACPL	220668
+LACPS	Lactiplantibacillus plantarum (strain ST-III)	lactobacillales_oma	48	362	889932	LACPS	889932
+LACRG	Lacticaseibacillus rhamnosus (strain ATCC 53103 / LMG 18243 / GG)	lactobacillales_oma	48	304	568703	LACRG	568703
+LACRL	Lacticaseibacillus rhamnosus (strain Lc 705)	lactobacillales_oma	49	312	568704	LACRL	568704
+LATSS	Latilactobacillus sakei subsp. sakei (strain 23K)	lactobacillales_oma	48	192	314315	LACSS	314315
+LENBN	Lentilactobacillus buchneri (strain NRRL B-30929)	lactobacillales_oma	46	276	511437	LACBN	511437
+LEUCJ	Leuconostoc carnosum (strain JB16)	lactobacillales_oma	49	209	1229758	LEUCJ	1229758
+LEUCK	Leuconostoc citreum (strain KM20)	lactobacillales_oma	49	227	349519	LEUCK	349519
+LEUGG	Leuconostoc gelidum subsp. gasicomitatum (strain DSM 15947 / CCUG 46042 / CECT 5767 / JCM 12535 / LMG 18811 / NBRC 113245 / TB1-10)	lactobacillales_oma	48	241	762550	LEUGG	762550
+LEUGJ	Leuconostoc gelidum (strain JB7)	lactobacillales_oma	48	237	1229756	LEUGJ	1229756
+LEUMM	Leuconostoc mesenteroides subsp. mesenteroides (strain ATCC 8293 / DSM 20343 / BCRC 11652 / CCM 1803 / JCM 6124 / NCDO 523 / NBRC 100496 / NCIMB 8023 / NCTC 12954 / NRRL B-1118 / 37Y)	lactobacillales_oma	48	255	203120	LEUMM	203120
+LEUS2	Leuconostoc sp. (strain C2)	lactobacillales_oma	49	227	979982	LEUS2	979982
+LEVBA	Levilactobacillus brevis (strain ATCC 367 / BCRC 12310 / CIP 105137 / JCM 1170 / LMG 11437 / NCIMB 947 / NCTC 947)	lactobacillales_oma	44	271	387344	LACBA	387344
+LIGR2	Ligilactobacillus ruminis (strain ATCC 27782 / RF3)	lactobacillales_oma	46	196	1069534	LACRR	1069534
+LIGS1	Ligilactobacillus salivarius (strain UCC118)	lactobacillales_oma	46	207	362948	LACS1	362948
+LIGS5	Ligilactobacillus salivarius (strain CECT 5713)	lactobacillales_oma	46	206	712961	LACSC	712961
+LIMF3	Limosilactobacillus fermentum (strain NBRC 3956 / LMG 18251)	lactobacillales_oma	44	222	334390	LACF3	334390
+LIMFC	Limosilactobacillus fermentum (strain CECT 5716 / Lc40)	lactobacillales_oma	43	189	712938	LACFC	712938
+LIMRD	Limosilactobacillus reuteri (strain DSM 20016)	lactobacillales_oma	45	224	557436	LACRD	557436
+LIMRJ	Limosilactobacillus reuteri subsp. reuteri (strain JCM 1112)	lactobacillales_oma	45	226	557433	LACRJ	557433
+LIMRS	Limosilactobacillus reuteri (strain ATCC 55730 / SD2112)	lactobacillales_oma	45	216	491077	LACRS	491077
+LISIN	Listeria innocua serovar 6a (strain ATCC BAA-680 / CLIP 11262)	lactobacillales_oma	48	285	272626	LISIN	272626
+LISIP	Listeria ivanovii (strain ATCC BAA-678 / PAM 55)	lactobacillales_oma	47	294	881621	LISIP	881621
+LISM2	Listeria monocytogenes serotype 1/2a (strain 08-5923)	lactobacillales_oma	48	296	637381	LISM2	637381
+LISM4	Listeria monocytogenes serotype 1/2a (strain 10403S)	lactobacillales_oma	48	289	393133	LISM4	393133
+LISMC	Listeria monocytogenes serotype 4b (strain CLIP80459)	lactobacillales_oma	48	294	568819	LISMC	568819
+LISMF	Listeria monocytogenes serotype 4b (strain F2365)	lactobacillales_oma	47	288	265669	LISMF	265669
+LISMH	Listeria monocytogenes serotype 4a (strain HCC23)	lactobacillales_oma	47	284	552536	LISMH	552536
+LISML	Listeria monocytogenes serotype 4a (strain L99)	lactobacillales_oma	47	284	563174	LISML	563174
+LISMM	Listeria monocytogenes serotype 4a (strain M7)	lactobacillales_oma	47	284	1030009	LISMM	1030009
+LISMO	Listeria monocytogenes serovar 1/2a (strain ATCC BAA-679 / EGD-e)	lactobacillales_oma	47	290	169963	LISMO	169963
+LISSS	Listeria seeligeri serovar 1/2b (strain ATCC 35967 / DSM 20751 / CCM 3970 / CCUG 15530 / CIP 100100 / LMG 11386 / NCTC 11856 / SLCC 3954 / 1120)	lactobacillales_oma	48	264	683837	LISSS	683837
+LISW6	Listeria welshimeri serovar 6b (strain ATCC 35897 / DSM 20650 / CCUG 15529 / CIP 8149 / NCTC 11857 / SLCC 5334 / V8)	lactobacillales_oma	48	271	386043	LISW6	386043
+MANSM	Mannheimia succiniciproducens (strain KCTC 0769BP / MBEL55E)	enterobacterales_oma	41	200	221988	MANSM	221988
+MELPD	Melissococcus plutonius (strain DAT561)	lactobacillales_oma	46	179	1090974	MELPD	1090974
+MELPT	Melissococcus plutonius (strain ATCC 35311 / DSM 29964 / CIP 104052 / LMG 20360 / NCIMB 702443)	lactobacillales_oma	48	186	940190	MELPT	940190
+MOREP	Moranella endobia (strain PCIT)	enterobacterales_oma	14	29	903503	MOREP	903503
+MUSP7	Musicola paradisiaca (strain Ech703)	enterobacterales_oma	42	379	579405	DICP7	579405
+OCESG	Oceanimonas sp. (strain GK1 / IBRC-M 10197)	enterobacterales_oma	42	286	511062	OCESG	511062
+OENOB	Oenococcus oeni (strain ATCC BAA-331 / PSU-1)	lactobacillales_oma	46	225	203123	OENOB	203123
+PANAA	Pantoea ananatis (strain AJ13355)	enterobacterales_oma	42	358	932677	PANAA	932677
+PANAM	Pantoea ananatis (strain LMG 20103)	enterobacterales_oma	42	377	706191	PANAM	706191
+PANSA	Pantoea sp. (strain At-9b)	enterobacterales_oma	43	608	592316	PANSA	592316
+PANVC	Pantoea vagans (strain C9-1)	enterobacterales_oma	43	414	712898	PANVC	712898
+PASMH	Pasteurella multocida (strain HN06)	enterobacterales_oma	40	187	1132496	PASMH	1132496
+PASMU	Pasteurella multocida (strain Pm70)	enterobacterales_oma	40	182	272843	PASMU	272843
+PECAS	Pectobacterium atrosepticum (strain SCRI 1043 / ATCC BAA-672)	enterobacterales_oma	42	390	218491	PECAS	218491
+PECCP	Pectobacterium carotovorum subsp. carotovorum (strain PC1)	enterobacterales_oma	42	369	561230	PECCP	561230
+PECPM	Pectobacterium parmentieri	enterobacterales_oma	42	355	1905730	PECPM	1905730
+PECPW	Pectobacterium parmentieri (strain WPP163)	enterobacterales_oma	42	347	561231	PECPW	561231
+PEDCP	Pediococcus claussenii (strain ATCC BAA-344 / DSM 14800 / JCM 18046 / KCTC 3811 / LMG 21948 / P06)	lactobacillales_oma	46	214	701521	PEDCP	701521
+PEDPA	Pediococcus pentosaceus (strain ATCC 25745 / CCUG 21536 / LMG 10740 / 183-1w)	lactobacillales_oma	47	215	278197	PEDPA	278197
+PHOAA	Photorhabdus asymbiotica subsp. asymbiotica (strain ATCC 43949 / 3105-77)	enterobacterales_oma	41	232	553480	PHOAA	553480
+PHOLL	Photorhabdus laumondii subsp. laumondii (strain DSM 15139 / CIP 105565 / TT01)	enterobacterales_oma	41	253	243265	PHOLL	243265
+PHOPR	Photobacterium profundum (strain SS9)	enterobacterales_oma	43	431	298386	PHOPR	298386
+PROMH	Proteus mirabilis (strain HI4320)	enterobacterales_oma	40	261	529507	PROMH	529507
+PRORD	Providencia rettgeri (strain Dmel1)	enterobacterales_oma	40	293	1141663	PRORD	1141663
+PROSM	Providencia stuartii (strain MRSN 2154)	enterobacterales_oma	41	275	1157951	PROSM	1157951
+PSEA6	Pseudoalteromonas atlantica (strain T6c / ATCC BAA-1087)	enterobacterales_oma	39	349	3042615	PSEA6	342610
+PSET1	Pseudoalteromonas translucida (strain TAC 125)	enterobacterales_oma	39	252	326442	PSET1	326442
+PSEU9	Pseudoalteromonas sp. (strain SM9913)	enterobacterales_oma	40	263	234831	PSEU9	234831
+PSYIN	Psychromonas ingrahamii (strain DSM 17664 / CCUG 51855 / 37)	enterobacterales_oma	43	316	357804	PSYIN	357804
+RAHAC	Rahnella aquatilis (strain ATCC 33071 / DSM 4594 / JCM 1683 / NBRC 105701 / NCIMB 13365 / CIP 78.65)	enterobacterales_oma	43	485	745277	RAHAC	745277
+RAHSY	Rahnella sp. (strain Y9602)	enterobacterales_oma	43	504	2703885	RAHSY	741091
+SALA4	Salmonella agona (strain SL483)	enterobacterales_oma	42	339	454166	SALA4	454166
+SALAR	Salmonella arizonae (strain ATCC BAA-731 / CDC346-86 / RSK2980)	enterobacterales_oma	42	311	41514	SALAR	41514
+SALBC	Salmonella bongori (strain ATCC 43975 / DSM 13772 / NCTC 12419)	enterobacterales_oma	42	327	218493	SALBC	218493
+SALCH	Salmonella choleraesuis (strain SC-B67)	enterobacterales_oma	41	312	321314	SALCH	321314
+SALDC	Salmonella dublin (strain CT_02021853)	enterobacterales_oma	42	325	439851	SALDC	439851
+SALEP	Salmonella enteritidis PT4 (strain P125109)	enterobacterales_oma	42	341	550537	SALEP	550537
+SALG2	Salmonella gallinarum (strain 287/91 / NCTC 13346)	enterobacterales_oma	42	339	550538	SALG2	550538
+SALHS	Salmonella heidelberg (strain SL476)	enterobacterales_oma	42	336	454169	SALHS	454169
+SALNS	Salmonella newport (strain SL254)	enterobacterales_oma	42	338	423368	SALNS	423368
+SALPA	Salmonella paratyphi A (strain ATCC 9150 / SARB42)	enterobacterales_oma	42	306	295319	SALPA	295319
+SALPB	Salmonella paratyphi B (strain ATCC BAA-1250 / SPB7)	enterobacterales_oma	42	345	1016998	SALPB	1016998
+SALPC	Salmonella paratyphi C (strain RKS4594)	enterobacterales_oma	42	321	476213	SALPC	476213
+SALPK	Salmonella paratyphi A (strain AKU_12601)	enterobacterales_oma	42	323	554290	SALPK	554290
+SALPS	Salmonella pullorum (strain RKS5078 / SGSC2294)	enterobacterales_oma	42	308	1081093	SALPS	1081093
+SALSV	Salmonella schwarzengrund (strain CVM19633)	enterobacterales_oma	42	330	439843	SALSV	439843
+SALT1	Salmonella typhimurium (strain 14028s / SGSC 2262)	enterobacterales_oma	42	340	588858	SALT1	588858
+SALT4	Salmonella typhimurium (strain 4/74)	enterobacterales_oma	42	343	909946	SALT4	909946
+SALTD	Salmonella typhimurium (strain D23580)	enterobacterales_oma	42	340	568708	SALTD	568708
+SALTI	Salmonella typhi	enterobacterales_oma	42	324	90370	SALTI	220341
+SALTS	Salmonella typhimurium (strain SL1344)	enterobacterales_oma	42	341	216597	SALTS	216597
+SALTY	Salmonella typhimurium (strain LT2 / SGSC1412 / ATCC 700720)	enterobacterales_oma	42	338	99287	SALTY	99287
+SERFO	Serratia fonticola	enterobacterales_oma	43	471	47917	SERFO	47917
+SERP5	Serratia proteamaculans (strain 568)	enterobacterales_oma	43	495	399741	SERP5	399741
+SERSA	Serratia plymuthica (strain AS9)	enterobacterales_oma	43	491	768492	SERSA	768492
+SHEAM	Shewanella amazonensis (strain ATCC BAA-1098 / SB2B)	enterobacterales_oma	41	276	326297	SHEAM	326297
+SHEB2	Shewanella baltica (strain OS223)	enterobacterales_oma	43	333	407976	SHEB2	407976
+SHEB5	Shewanella baltica (strain OS155 / ATCC BAA-1091)	enterobacterales_oma	42	320	325240	SHEB5	325240
+SHEB6	Shewanella baltica (strain OS678)	enterobacterales_oma	42	336	693973	SHEB6	693973
+SHEB8	Shewanella baltica (strain OS185)	enterobacterales_oma	42	334	402882	SHEB8	402882
+SHEB9	Shewanella baltica (strain OS195)	enterobacterales_oma	42	337	399599	SHEB9	399599
+SHEDO	Shewanella denitrificans (strain OS217 / ATCC BAA-1090 / DSM 15013)	enterobacterales_oma	41	246	318161	SHEDO	318161
+SHEFN	Shewanella frigidimarina (strain NCIMB 400)	enterobacterales_oma	42	333	318167	SHEFN	318167
+SHEHH	Shewanella halifaxensis (strain HAW-EB4)	enterobacterales_oma	42	374	458817	SHEHH	458817
+SHELP	Shewanella loihica (strain ATCC BAA-1088 / PV-4)	enterobacterales_oma	42	309	323850	SHELP	323850
+SHEON	Shewanella oneidensis (strain ATCC 700550 / JCM 31522 / CIP 106686 / LMG 19005 / NCIMB 14063 / MR-1)	enterobacterales_oma	42	293	211586	SHEON	211586
+SHEP2	Shewanella putrefaciens (strain 200)	enterobacterales_oma	42	294	399804	SHEP2	399804
+SHEPA	Shewanella pealeana (strain ATCC 700345 / ANG-SQ1)	enterobacterales_oma	41	350	398579	SHEPA	398579
+SHEPC	Shewanella putrefaciens (strain CN-32 / ATCC BAA-453)	enterobacterales_oma	42	309	319224	SHEPC	319224
+SHEPW	Shewanella piezotolerans (strain WP3 / JCM 13877)	enterobacterales_oma	43	363	225849	SHEPW	225849
+SHESA	Shewanella sp. (strain ANA-3)	enterobacterales_oma	43	335	94122	SHESA	94122
+SHESH	Shewanella sediminis (strain HAW-EB3)	enterobacterales_oma	41	388	425104	SHESH	425104
+SHESM	Shewanella sp. (strain MR-4)	enterobacterales_oma	42	307	60480	SHESM	60480
+SHESR	Shewanella sp. (strain MR-7)	enterobacterales_oma	42	309	60481	SHESR	60481
+SHESW	Shewanella sp. (strain W3-18-1)	enterobacterales_oma	43	295	351745	SHESW	351745
+SHEVD	Shewanella violacea (strain JCM 10179 / CIP 106290 / LMG 19151 / DSS12)	enterobacterales_oma	43	278	637905	SHEVD	637905
+SHEWM	Shewanella woodyi (strain ATCC 51908 / MS32)	enterobacterales_oma	41	370	392500	SHEWM	392500
+SHIB3	Shigella boydii serotype 18 (strain CDC 3083-94 / BS512)	enterobacterales_oma	42	283	344609	SHIB3	344609
+SHIBC	Shimwellia blattae (strain ATCC 29907 / DSM 4481 / JCM 1650 / NBRC 105725 / CDC 9005-74)	enterobacterales_oma	43	333	630626	SHIBC	630626
+SHIBS	Shigella boydii serotype 4 (strain Sb227)	enterobacterales_oma	42	293	300268	SHIBS	300268
+SHIDS	Shigella dysenteriae serotype 1 (strain Sd197)	enterobacterales_oma	43	272	300267	SHIDS	300267
+SHIF2	Shigella flexneri serotype X (strain 2002017)	enterobacterales_oma	43	301	591020	SHIF2	591020
+SHIF8	Shigella flexneri serotype 5b (strain 8401)	enterobacterales_oma	42	307	373384	SHIF8	373384
+SHIFL	Shigella flexneri	enterobacterales_oma	43	364	623	SHIFL	623
+SHISS	Shigella sonnei (strain Ss046)	enterobacterales_oma	43	315	300269	SHISS	300269
+SODGM	Sodalis glossinidius (strain morsitans)	enterobacterales_oma	38	135	343509	SODGM	343509
+STRA1	Streptococcus agalactiae serotype Ia (strain ATCC 27591 / A909 / CDC SS700)	lactobacillales_oma	49	208	205921	STRA1	205921
+STRA2	Streptococcus agalactiae serotype Ia (strain GD201008-001)	lactobacillales_oma	49	209	1203670	STRA2	1203670
+STRA3	Streptococcus agalactiae serotype III (strain NEM316)	lactobacillales_oma	49	210	211110	STRA3	211110
+STRA5	Streptococcus agalactiae serotype V (strain ATCC BAA-611 / 2603 V/R)	lactobacillales_oma	48	209	208435	STRA5	208435
+STRDG	Streptococcus dysgalactiae subsp. equisimilis (strain GGS_124)	lactobacillales_oma	48	205	486410	STRDG	486410
+STRE4	Streptococcus equi subsp. equi (strain 4047)	lactobacillales_oma	49	182	553482	STRE4	553482
+STRE5	Streptococcus salivarius (strain 57.I)	lactobacillales_oma	48	196	1046629	STRE5	1046629
+STRE8	Streptococcus salivarius (strain JIM8777)	lactobacillales_oma	48	192	347253	STRE8	347253
+STREC	Streptococcus equi subsp. zooepidemicus (strain ATCC 35246 / C74-63)	lactobacillales_oma	48	181	1051072	STREC	1051072
+STRED	Streptococcus dysgalactiae subsp. equisimilis (strain ATCC 12394 / D166B)	lactobacillales_oma	49	192	663954	STRED	663954
+STREH	Streptococcus salivarius (strain CCHSS3)	lactobacillales_oma	48	198	1048332	STREH	1048332
+STREJ	Streptococcus suis (strain JS14)	lactobacillales_oma	48	191	945704	STREJ	945704
+STREM	Streptococcus equi subsp. zooepidemicus (strain MGCS10565)	lactobacillales_oma	48	173	552526	STREM	552526
+STRES	Streptococcus pseudopneumoniae (strain IS7493)	lactobacillales_oma	47	188	1054460	STRES	1054460
+STRET	Streptococcus pneumoniae (strain ST556)	lactobacillales_oma	47	199	1130804	STRET	1130804
+STRG1	Streptococcus gallolyticus (strain ATCC 43143 / F-1867)	lactobacillales_oma	47	246	981539	STRG1	981539
+STRG2	Streptococcus gallolyticus (strain ATCC BAA-2069)	lactobacillales_oma	47	245	990317	STRG2	990317
+STRG3	Streptococcus gallolyticus (strain UCN34)	lactobacillales_oma	47	248	637909	STRG3	637909
+STRGC	Streptococcus gordonii (strain Challis / ATCC 35105 / BCRC 15272 / CH1 / DL1 / V288)	lactobacillales_oma	49	195	467705	STRGC	467705
+STRGZ	Streptococcus suis (strain GZ1)	lactobacillales_oma	47	190	423211	STRGZ	423211
+STRIC	Streptococcus infantarius (strain CJ18)	lactobacillales_oma	48	192	1069533	STRIC	1069533
+STRIJ	Streptococcus intermedius (strain JTH08)	lactobacillales_oma	48	182	591365	STRIJ	591365
+STRM6	Streptococcus mitis (strain B6)	lactobacillales_oma	48	187	365659	STRM6	365659
+STRMD	Streptococcus macedonicus (strain ACA-DC 198)	lactobacillales_oma	48	207	1116231	STRMD	1116231
+STRMN	Streptococcus mutans serotype c (strain NN2025)	lactobacillales_oma	49	205	511691	STRMN	511691
+STRMU	Streptococcus mutans serotype c (strain ATCC 700610 / UA159)	lactobacillales_oma	49	204	210007	STRMU	210007
+STROU	Streptococcus oralis (strain Uo5)	lactobacillales_oma	47	177	927666	STROU	927666
+STRP0	Streptococcus pneumoniae serotype A19 (strain TCH8431)	lactobacillales_oma	47	198	525381	STRP0	525381
+STRP1	Streptococcus pyogenes serotype M1	lactobacillales_oma	49	167	301447	STRP1	160490
+STRP2	Streptococcus pneumoniae serotype 2 (strain D39 / NCTC 7466)	lactobacillales_oma	47	196	373153	STRP2	373153
+STRP3	Streptococcus pyogenes serotype M3 (strain ATCC BAA-595 / MGAS315)	lactobacillales_oma	49	163	198466	STRP3	198466
+STRP4	Streptococcus pneumoniae serotype 19F (strain G54)	lactobacillales_oma	47	199	512566	STRP4	512566
+STRP6	Streptococcus pyogenes serotype M6 (strain ATCC BAA-946 / MGAS10394)	lactobacillales_oma	49	164	286636	STRP6	286636
+STRP7	Streptococcus pneumoniae (strain 70585)	lactobacillales_oma	48	199	488221	STRP7	488221
+STRP8	Streptococcus pyogenes serotype M18 (strain MGAS8232)	lactobacillales_oma	49	164	186103	STRP8	186103
+STRPB	Streptococcus pyogenes serotype M12 (strain MGAS2096)	lactobacillales_oma	49	166	370553	STRPB	370553
+STRPC	Streptococcus pyogenes serotype M12 (strain MGAS9429)	lactobacillales_oma	49	163	370551	STRPC	370551
+STRPD	Streptococcus pyogenes serotype M2 (strain MGAS10270)	lactobacillales_oma	49	170	370552	STRPD	370552
+STRPF	Streptococcus pyogenes serotype M4 (strain MGAS10750)	lactobacillales_oma	49	169	370554	STRPF	370554
+STRPG	Streptococcus pyogenes serotype M5 (strain Manfredo)	lactobacillales_oma	49	164	160491	STRPG	160491
+STRPI	Streptococcus pneumoniae (strain Hungary19A-6)	lactobacillales_oma	48	197	487214	STRPI	487214
+STRPJ	Streptococcus pneumoniae (strain ATCC 700669 / Spain 23F-1)	lactobacillales_oma	48	200	561276	STRPJ	561276
+STRPM	Streptococcus pyogenes serotype M28 (strain MGAS6180)	lactobacillales_oma	49	168	319701	STRPM	319701
+STRPN	Streptococcus pneumoniae serotype 4 (strain ATCC BAA-334 / TIGR4)	lactobacillales_oma	47	193	170187	STRPN	170187
+STRPQ	Streptococcus pyogenes serotype M3 (strain SSI-1)	lactobacillales_oma	48	160	193567	STRPQ	193567
+STRPS	Streptococcus pneumoniae (strain CGSP14)	lactobacillales_oma	48	199	516950	STRPS	516950
+STRPW	Streptococcus parauberis (strain KCTC 11537)	lactobacillales_oma	48	224	936154	STRPW	936154
+STRPX	Streptococcus pasteurianus (strain ATCC 43144 / JCM 5346 / CCUG 46074 / CDC 1723-81)	lactobacillales_oma	47	224	981540	STRPX	981540
+STRPZ	Streptococcus pyogenes serotype M49 (strain NZ131)	lactobacillales_oma	49	165	471876	STRPZ	471876
+STRR6	Streptococcus pneumoniae (strain ATCC BAA-255 / R6)	lactobacillales_oma	47	197	171101	STRR6	171101
+STRS2	Streptococcus suis (strain 98HAH33)	lactobacillales_oma	48	189	391296	STRS2	391296
+STRS4	Streptococcus suis (strain BM407)	lactobacillales_oma	48	201	568814	STRS4	568814
+STRS7	Streptococcus equi subsp. zooepidemicus (strain H70)	lactobacillales_oma	49	187	553483	STRS7	553483
+STRSE	Streptococcus suis (strain P1/7)	lactobacillales_oma	48	193	218494	STRSE	218494
+STRSV	Streptococcus sanguinis (strain SK36)	lactobacillales_oma	48	205	388919	STRSV	388919
+STRSX	Streptococcus suis (strain SC84)	lactobacillales_oma	48	195	568813	STRSX	568813
+STRSY	Streptococcus suis (strain 05ZYH33)	lactobacillales_oma	48	197	391295	STRSY	391295
+STRT1	Streptococcus thermophilus (strain CNRZ 1066)	lactobacillales_oma	47	167	299768	STRT1	299768
+STRT2	Streptococcus thermophilus (strain ATCC BAA-250 / LMG 18311)	lactobacillales_oma	47	167	264199	STRT2	264199
+STRTD	Streptococcus thermophilus (strain ATCC BAA-491 / LMD-9)	lactobacillales_oma	47	156	322159	STRTD	322159
+STRTN	Streptococcus thermophilus (strain ND03)	lactobacillales_oma	47	162	767463	STRTN	767463
+STRU0	Streptococcus uberis (strain ATCC BAA-854 / 0140J)	lactobacillales_oma	49	219	218495	STRU0	218495
+STRZ6	Streptococcus pneumoniae (strain 670-6B)	lactobacillales_oma	47	202	189423	STRZ6	189423
+STRZI	Streptococcus pneumoniae serotype 1 (strain INV104)	lactobacillales_oma	48	203	869269	STRZI	869269
+STRZJ	Streptococcus pneumoniae (strain JJA)	lactobacillales_oma	48	190	488222	STRZJ	488222
+STRZN	Streptococcus pneumoniae serotype 14 (strain INV200)	lactobacillales_oma	48	196	869216	STRZN	869216
+STRZO	Streptococcus pneumoniae serotype 3 (strain OXC141)	lactobacillales_oma	48	198	869215	STRZO	869215
+STRZP	Streptococcus pneumoniae (strain P1031)	lactobacillales_oma	47	196	488223	STRZP	488223
+STRZT	Streptococcus pneumoniae (strain Taiwan19F-14)	lactobacillales_oma	47	195	487213	STRZT	487213
+TETHN	Tetragenococcus halophilus (strain DSM 20338 / JCM 20259 / NCIMB 9735 / NBRC 12172)	lactobacillales_oma	49	273	945021	TETHN	945021
+TOLAT	Tolumonas auensis (strain DSM 9187 / NBRC 110442 / TA 4)	enterobacterales_oma	43	298	595494	TOLAT	595494
+VIBA3	Vibrio atlanticus (strain LGP32)	enterobacterales_oma	43	363	575788	VIBA3	575788
+VIBA7	Vibrio anguillarum (strain ATCC 68554 / 775)	enterobacterales_oma	43	279	882102	VIBA7	882102
+VIBAE	Vibrio antiquarius (strain Ex25)	enterobacterales_oma	43	384	150340	VIBAE	150340
+VIBC3	Vibrio cholerae serotype O1 (strain ATCC 39541 / Classical Ogawa 395 / O395)	enterobacterales_oma	43	283	345073	VIBC3	345073
+VIBCB	Vibrio campbellii (strain ATCC BAA-1116 / BB120)	enterobacterales_oma	43	357	1224742	VIBCB	338187
+VIBCH	Vibrio cholerae serotype O1 (strain ATCC 39315 / El Tor Inaba N16961)	enterobacterales_oma	43	285	243277	VIBCH	243277
+VIBCJ	Vibrio cholerae serotype O1 (strain MJ-1236)	enterobacterales_oma	43	284	593588	VIBCJ	593588
+VIBCM	Vibrio cholerae serotype O1 (strain M66-2)	enterobacterales_oma	43	283	579112	VIBCM	579112
+VIBFN	Vibrio furnissii (strain DSM 14383 / NCTC 11218 / WDCM 00186 / VL 6966)	enterobacterales_oma	43	430	903510	VIBFN	903510
+VIBNE	Vibrio nereis	enterobacterales_oma	43	346	693	VIBNE	693
+VIBPA	Vibrio parahaemolyticus serotype O3:K6 (strain RIMD 2210633)	enterobacterales_oma	43	381	223926	VIBPA	223926
+VIBSN	Vibrio sp. (strain N418)	enterobacterales_oma	43	310	701176	VIBSN	701176
+VIBVM	Vibrio vulnificus (strain MO6-24/O)	enterobacterales_oma	43	373	914127	VIBVM	914127
+VIBVU	Vibrio vulnificus (strain CMCP6)	enterobacterales_oma	43	377	216895	VIBVU	216895
+VIBVY	Vibrio vulnificus (strain YJ016)	enterobacterales_oma	43	380	196600	VIBVY	196600
+WEIKK	Weissella koreensis (strain KACC 15510)	lactobacillales_oma	40	165	1045854	WEIKK	1045854
+WEIVI	Weissella viridescens	lactobacillales_oma	43	172	1629	WEIVI	1629
+XENBS	Xenorhabdus bovienii (strain SS-2004)	enterobacterales_oma	41	206	406818	XENBS	406818
+XENNA	Xenorhabdus nematophila (strain ATCC 19061 / DSM 3370 / CCUG 14189 / LMG 1036 / NCIMB 9965 / AN6)	enterobacterales_oma	40	201	406817	XENNA	406817
+YERE1	Yersinia enterocolitica subsp. palearctica serotype O:3 (strain DSM 13030 / CIP 106945 / Y11)	enterobacterales_oma	42	325	930944	YERE1	930944
+YERE3	Yersinia enterocolitica subsp. palearctica serotype O:9 / biotype 3 (strain 105.5R(r))	enterobacterales_oma	42	330	994476	YERE3	994476
+YERE8	Yersinia enterocolitica serotype O:8 / biotype 1B (strain NCTC 13174 / 8081)	enterobacterales_oma	42	341	393305	YERE8	393305
+YERP1	Yersinia pestis (strain D182038)	enterobacterales_oma	42	327	637385	YERP1	637385
+YERP3	Yersinia pseudotuberculosis serotype O:1b (strain IP 31758)	enterobacterales_oma	42	342	349747	YERP3	349747
+YERPA	Yersinia pestis bv. Antiqua (strain Antiqua)	enterobacterales_oma	42	335	360102	YERPA	360102
+YERPB	Yersinia pseudotuberculosis serotype IB (strain PB1/+)	enterobacterales_oma	42	342	502801	YERPB	502801
+YERPD	Yersinia pestis (strain D106004)	enterobacterales_oma	42	334	637382	YERPD	637382
+YERPE	Yersinia pestis	enterobacterales_oma	42	328	632	YERPE	214092
+YERPG	Yersinia pestis bv. Antiqua (strain Angola)	enterobacterales_oma	42	305	349746	YERPG	349746
+YERPH	Yersinia pestis bv. Medievalis (strain Harbin 35)	enterobacterales_oma	42	315	547048	YERPH	547048
+YERPN	Yersinia pestis bv. Antiqua (strain Nepal516)	enterobacterales_oma	42	332	377628	YERPN	377628
+YERPP	Yersinia pestis (strain Pestoides F)	enterobacterales_oma	42	316	386656	YERPP	386656
+YERPS	Yersinia pseudotuberculosis serotype I (strain IP32953)	enterobacterales_oma	42	341	273123	YERPS	273123
+YERPY	Yersinia pseudotuberculosis serotype O:3 (strain YPIII)	enterobacterales_oma	42	340	502800	YERPY	502800
+YERPZ	Yersinia pestis (strain Z176003)	enterobacterales_oma	42	324	637386	YERPZ	637386
+YERRU	Yersinia ruckeri	enterobacterales_oma	42	248	29486	YERRU	29486
