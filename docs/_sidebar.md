@@ -1,3 +1,4 @@
 - [Curupixá applications](README.md)
   - [dna-tree](dna-tree.md)
   - [discrete-branches](discrete-branches.md)
+  - [vector-align](vector-align.md)

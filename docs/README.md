@@ -4,10 +4,11 @@
 | --- | --- | --- |
 | [dna-tree](dna-tree.md) | Aligned DNA | An unrooted tree with distance-based branch lengths |
 | [discrete-branches](discrete-branches.md) | Aligned DNA, or unordered characters with a starting tree | An unrooted tree from likelihood search and distances between topologies |
+| [vector-align](vector-align.md) | Ordered numerical rows with shared features | Matched row indices, gaps, original cosine similarities and optional comparison to a full search |
 
 ## From an alignment to a fitted tree
 
-[Install the programs](https://github.com/leomrtns/curupixa-apps#build-and-run) or build either independently using its guide. Run the commands from the repository root. Use the first 16 genomes in file order to keep this example small. Retain all 9,460 columns, including gaps and constant sites.
+[Install the programs](https://github.com/leomrtns/curupixa-apps#build-and-run) or build each independently using its guide. Run the commands from the repository root. Use the first 16 genomes in file order to keep this example small. Retain all 9,460 columns, including gaps and constant sites.
 
 ```bash
 # Extract whole FASTA records, including any wrapped sequence lines.
