@@ -9,8 +9,8 @@
 
 static void usage (FILE *out)
 {
-  fprintf (out, "Usage: dna-tree [--method bionj|nj] [--distance jc69|k2p|p] [--min-sites N] alignment\n"
-                "Write one unrooted Newick tree to stdout. Defaults: bionj, jc69, 1 site per pair.\n"
+  fprintf (out, "Usage: dna-tree [--method bionj|nj] [--distance jc69|k2p|p] [--min-sites N] [--min-length L] alignment\n"
+                "Write one unrooted Newick tree to stdout. Defaults: bionj, jc69, 1 site per pair, minimum length 1e-12.\n"
                 "Input: aligned FASTA or NEXUS DNA. Only unambiguous bases count towards overlap.\n");
 }
 
@@ -75,6 +75,7 @@ int main (int argc, char **argv)
 {
   bool bionj = true;
   size_t minimum = 1;
+  double floor_length = 1e-12;
   crpx_sequence_distance model = CRPX_DISTANCE_JC69;
   if (argc == 2 && !strcmp (argv[1], "--help")) {
     usage (stdout);
@@ -90,6 +91,11 @@ int main (int argc, char **argv)
       else if (!strcmp (v, "k2p")) model = CRPX_DISTANCE_K2P;
       else if (!strcmp (v, "p")) model = CRPX_DISTANCE_P;
       else break;
+    } else if (!strcmp (key, "--min-length")) {
+      char *end;
+      errno = 0;
+      floor_length = strtod (v, &end);
+      if (errno || end == v || *end || !isfinite (floor_length) || floor_length < 0) break;
     } else if (!strcmp (key, "--min-sites")) {
       char *end;
       errno = 0;
@@ -121,6 +127,22 @@ int main (int argc, char **argv)
     const char *distance = model == CRPX_DISTANCE_P ? "p" : (model == CRPX_DISTANCE_JC69 ? "jc69" : "k2p");
     fprintf (stderr, "method=%s distance=%s\n", bionj ? "bionj" : "nj", distance);
     s = infer (a, bionj, model, minimum, &tree);
+  }
+  if (!s && floor_length > 0) {
+    /* Joining can estimate exact zeros for identical sequences. Apply the requested floor
+     * only to the inferred edges being exported. The root stem has no pairwise distance. */
+    step = "apply the minimum inferred branch length";
+    size_t changed = 0;
+    for (crpx_node_id node = 0; !s && node < crpx_tree_node_count (tree); ++node) {
+      if (node == crpx_tree_root (tree)) continue;
+      double length;
+      s = crpx_tree_get_branch_length (tree, node, &length);
+      if (!s && length < floor_length) {
+        s = crpx_tree_set_branch_length (tree, node, floor_length);
+        ++changed;
+      }
+    }
+    if (changed) crpx_logger_warning (log, "minimum_branch_length=%.6g applied to %zu inferred edges", floor_length, changed);
   }
   if (!s) {
     step = "write Newick";
