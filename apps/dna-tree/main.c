@@ -10,7 +10,7 @@
 static void usage (FILE *out)
 {
   fprintf (out, "Usage: dna-tree [--method bionj|nj] [--distance jc69|k2p|p] [--min-sites N] [--min-length L] alignment\n"
-                "Write one unrooted Newick tree to stdout. Defaults: bionj, jc69, 1 site per pair, minimum length 1e-12.\n"
+                "Write one unrooted Newick tree to stdout. Defaults: bionj, jc69, 1 site per pair, minimum length 0 (retain estimated zeros).\n"
                 "Input: aligned FASTA or NEXUS DNA. Only unambiguous bases count towards overlap.\n");
 }
 
@@ -75,7 +75,7 @@ int main (int argc, char **argv)
 {
   bool bionj = true;
   size_t minimum = 1;
-  double floor_length = 1e-12;
+  double floor_length = 0;
   crpx_sequence_distance model = CRPX_DISTANCE_JC69;
   if (argc == 2 && !strcmp (argv[1], "--help")) {
     usage (stdout);

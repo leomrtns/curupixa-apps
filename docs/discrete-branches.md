@@ -50,7 +50,12 @@ Each round considers both nearest-neighbour interchanges (NNIs) around every int
 
 `stop=stable` means that `--patience` consecutive scans found no improving exchange (minimum and default 2). `stop=tolerance` means a scan found no exchange and its length sweep gained less than 10⁻⁶ log units. `stop=limit` means the search reached `--rounds` (default 100 per phase). Increase either limit to check sensitivity. These are local searches. The final tree may depend on the starting tree and need not be the global optimum.
 
-`--min` and `--max` bound lengths in expected changes per character, by default 10⁻⁸ and 3. Each edge uses one length across all sites. A binary unrooted tree has 2n − 3 edges, so 16 tips give 29 lengths, including 13 internal lengths. The grid reserves its smallest value for nearly zero edges. The remaining values adapt once to the starting tree. The terminal lists the actual values as `grid_lengths`.
+`--min` and `--max` bound lengths in expected changes per character. The automatic bounds use the starting lengths and model saturation, as described below. Each edge uses one length across all sites. A binary unrooted tree has 2n − 3 edges, so 16 tips give 29 lengths, including 13 internal lengths. The grid reserves its smallest value for nearly zero edges. The remaining values adapt once to the starting tree. The terminal lists the actual values as `grid_lengths`.
+
+### Automatic length bounds
+
+By default the positive lower optimisation bound is one floating-point spacing at the larger of the longest starting edge and one observed change per alignment column. The upper bound is the larger of that starting scale and the duration at which the model’s slowest exponential contrast falls below machine precision. These values use the equal-rates or Kimura model selected by this application. `--min` and `--max` override them independently. The diagnostic records both effective bounds and the starting minimum and maximum. The original distance estimates, including exact zeros, remain available from `dna-tree`.
+
 
 ## Models and inputs
 

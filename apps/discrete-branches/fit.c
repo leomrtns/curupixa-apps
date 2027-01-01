@@ -280,10 +280,10 @@ static crpx_status prepare_grid (search *s)
   s->points = calloc (n, sizeof (double));
   s->scores = calloc (n, sizeof (double));
   if (!s->points || !s->scores) return CRPX_ERROR_ALLOCATION;
-  crpx_status st = crpx_length_grid_log (s->opt->minimum, s->opt->maximum, CRPX_LENGTH_FLOOR, n, s->points);
+  crpx_status st = crpx_length_grid_log (s->opt->minimum, s->opt->maximum, s->opt->minimum, n, s->points);
   if (st) return st;
   fprintf (stderr, "grid_points=%zu\n", n);
-  return crpx_substitution_model_grid (s->model, s->points, n, CRPX_LENGTH_EXACT, CRPX_LENGTH_FLOOR, &s->table);
+  return crpx_substitution_model_grid (s->model, s->points, n, CRPX_LENGTH_EXACT, s->opt->minimum, &s->table);
 }
 
 static crpx_status export_tree (const search *s, const double *x, crpx_tree **result)

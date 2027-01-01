@@ -3,6 +3,7 @@
  * Keep file handling and comparisons separate from the optimiser. */
 #include "fit.h"
 #include <inttypes.h>
+#include <float.h>
 #include <errno.h>
 #include <math.h>
 #include <stdio.h>
@@ -27,8 +28,8 @@ static void usage (FILE *out)
     "  --patience N   stop after N rounds without a swap (minimum and default 2)\n"
     "  --reference T  report distances to the tree in file T after searching\n"
     "  --fixed        only fit supplied topology, allow 0 rounds to score its lengths\n"
-    "  --min X        positive lower bound (default 1e-8)\n"
-    "  --max X        upper bound (default 3 substitutions per site)\n"
+    "  --min X        positive lower bound (default derived from starting lengths)\n"
+    "  --max X        upper bound (default model saturation or largest starting edge)\n"
     "  --kappa X      DNA transition/transversion rate ratio (default 1, JC69)\n"
     "  --states ABC   equal-rates categorical model with the listed states instead of DNA\n");
 }
@@ -53,7 +54,7 @@ static bool count (const char *text, size_t *value)
 
 static bool parse (int argc, char **argv, arguments *args)
 {
-  *args = (arguments){.fit = {.rounds = 100, .points = 8, .patience = 2, .minimum = 1e-8, .maximum = 3}, .kappa = 1};
+  *args = (arguments){.fit = {.rounds = 100, .points = 8, .patience = 2, .minimum = NAN, .maximum = NAN}, .kappa = 1};
   bool has_kappa = false, has_points = false, has_rounds = false;
   int i = 1;
   while (i < argc && !strncmp (argv[i], "--", 2)) {
@@ -102,7 +103,7 @@ static bool parse (int argc, char **argv, arguments *args)
     if (args->reference || args->fit.patience != 2) return false;
     if (!has_rounds) args->fit.rounds = 20;
   } else if (!args->fit.rounds || args->fit.points > 8) return false;
-  return args->fit.minimum < args->fit.maximum && !(args->alphabet && has_kappa)
+  return (isnan (args->fit.minimum) || isnan (args->fit.maximum) || args->fit.minimum < args->fit.maximum) && !(args->alphabet && has_kappa)
          && !(has_points && args->fit.mode == FULL);
 }
 
@@ -288,8 +289,11 @@ static crpx_status read_data (const arguments *args, crpx_character_data **out,
   return s;
 }
 
-static crpx_status analyse (const arguments *args, crpx_global_t logger)
+static crpx_status analyse (const arguments *input, crpx_global_t logger)
 {
+  arguments settings = *input;
+  arguments *args = &settings;
+
   crpx_character_data *data = NULL;
   crpx_substitution_model *model = NULL;
   crpx_tree_space *space = NULL, *reference = NULL;
@@ -319,6 +323,24 @@ static crpx_status analyse (const arguments *args, crpx_global_t logger)
 
   const crpx_tree *start = nj ? nj : crpx_tree_space_get (space, 0);
   const crpx_tree *target = reference ? crpx_tree_space_get (reference, 0) : NULL;
+  crpx_branch_length_range range;
+  s = crpx_tree_get_branch_length_range (start, &range);
+  if (s) goto done;
+  double scale = fmax (range.present ? range.maximum : 0, 1.0 / crpx_character_data_sites (data));
+  if (isnan (args->fit.minimum)) args->fit.minimum = scale - nextafter (scale, 0);
+  /* Beyond this duration every contrast is smaller than machine precision under these models. */
+  double states = crpx_character_data_states (data);
+  double relaxation = args->fit.k80 ? fmax ((args->kappa + 2) / 4, (args->kappa + 2) / (2 * (args->kappa + 1)))
+                                  : (states - 1) / states;
+  if (isnan (args->fit.maximum)) args->fit.maximum = fmax (scale, -log (DBL_EPSILON) * relaxation);
+  if (!(args->fit.minimum > 0 && args->fit.minimum < args->fit.maximum && isfinite (args->fit.maximum))) {
+    s = CRPX_ERROR_INVALID_ARGUMENT;
+    crpx_logger_error (logger, "Starting length range cannot supply finite optimisation bounds; specify --min and --max");
+    goto done;
+  }
+  fprintf (stderr, "minimum_length=%.17g maximum_length=%.17g starting_minimum=%.17g starting_maximum=%.17g\n",
+           args->fit.minimum, args->fit.maximum, range.minimum, range.maximum);
+
   if (args->fit.fixed) s = fit_branches (start, data, model, &args->fit, logger, &tree);
   else s = searches (args, data, model, start, target, logger, &tree);
   if (s) {

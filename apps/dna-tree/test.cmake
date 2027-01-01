@@ -17,7 +17,7 @@ function(check_tree method distance)
     endif()
   endforeach()
   # The p distance between A and B is a single mismatch in seven columns.
-  if(distance STREQUAL "p" AND (tree MATCHES ":0[,)]" OR NOT tree MATCHES "B:0[.]1428571" OR NOT log MATCHES "minimum_branch_length"))
+  if(distance STREQUAL "p" AND (NOT tree MATCHES "B:0[.]1428571"))
     message(FATAL_ERROR "Check pairwise deletion and pattern weights in ${tree}")
   endif()
 endfunction()

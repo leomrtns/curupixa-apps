@@ -76,7 +76,7 @@ foreach(start initial.nwk vertex.nwk)
     endif()
   endforeach()
 endforeach()
-check(0 "selected=grid" --mode grid --points 4 split.fa vertex.nwk)
+check(0 "selected=grid" --mode grid --points 4 --max 3 split.fa vertex.nwk)
 file(WRITE exchanged.nwk "${tree}")
 check(0 "selected=full logL=-42[.]582129" --fixed --rounds 0 split.fa exchanged.nwk)
 check(0 "distance=start_full rf=2" --states 01 traits.fa vertex.nwk)
@@ -95,7 +95,8 @@ file(WRITE nine.fa
   ">T6\n${a}TTATCCCACCGAAATATAGGCAAACAAG\n>T7\n${a}GTATACGGCCAATAAAAAGACAAACCTG\n"
   ">T8\n${a}TAACCCCACCGAAATATCTGCGCGGATG\n")
 foreach(mode compare refine)
-  check(0 "distance=grid_full rf=2 quartet_disagreements=12 quartets=126" --mode ${mode} --points 4 nine.fa)
+  # Preserve the published counterexample under its original optimisation bounds.
+  check(0 "distance=grid_full rf=2 quartet_disagreements=12 quartets=126" --mode ${mode} --points 4 --min 1e-8 --max 3 nine.fa)
   if(NOT log MATCHES "start=nj" OR NOT log MATCHES "start_grid rf=0" OR NOT log MATCHES "start_full rf=2")
     message(FATAL_ERROR "Expected separate topology searches\n${log}${tree}")
   endif()

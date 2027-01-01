@@ -33,7 +33,7 @@ A correction can become infinite. For example, Jukes–Cantor reaches this limit
 dna-tree --method nj --distance p dna.fa > observed.nwk
 ```
 
-Neighbour joining (`nj`) repeatedly joins pairs and estimates their distances to the remaining groups. BioNJ (`bionj`) uses estimates of distance variance when updating those distances. Both methods constrain negative estimates to zero. On export, `dna-tree` gives each inferred edge shorter than `--min-length` that minimum length (default $10^{-12}$ in the units of the selected distance). This includes terminal edges between identical sequences and each stored half of an edge divided by the root. The warning gives the number of adjusted edges. Use `--min-length 0` to reproduce the original nonnegative BioNJ or NJ estimates. The output records an unrooted tree even when the outer parentheses have two children.
+Neighbour joining (`nj`) repeatedly joins pairs and estimates their distances to the remaining groups. BioNJ (`bionj`) uses estimates of distance variance when updating those distances. Both methods constrain negative estimates to zero. They also round positive cancellation residuals to zero using the input matrix’s range and floating-point spacing, capped below its smallest positive observed distance. The `dna-tree` default retains those estimated zeros. `--min-length L` explicitly raises shorter exported edges to L and reports their count. The output records an unrooted tree even when the outer parentheses have two children.
 
 ## Build independently
 

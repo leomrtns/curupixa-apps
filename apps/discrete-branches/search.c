@@ -215,8 +215,8 @@ static crpx_status initialise (search *s, size_t sites, crpx_global_t log)
       }
       crpx_status st;
       if (shortest <= lo || shortest >= longest)
-        st = crpx_length_grid_log (lo, hi, CRPX_LENGTH_FLOOR, s->points, points);
-      else st = crpx_length_grid_log (shortest, longest, CRPX_LENGTH_FLOOR, s->points - 1, points + 1);
+        st = crpx_length_grid_log (lo, hi, lo, s->points, points);
+      else st = crpx_length_grid_log (shortest, longest, shortest, s->points - 1, points + 1);
       if (st) return st;
     }
     adapt_grid (s, points);
@@ -318,7 +318,7 @@ static length continuous (search *s, length start)
     else hi = q;
     double trial = q + g / curvature;
     if (trial < lo || trial > hi) trial = i ? (lo + hi) / 2 : fmin (hi, fmax (lo, trial));
-    if (fabs (trial - q) <= 1e-12) break;
+    if (trial == q) break;
     q = trial;
   }
   double t = q >= 1 ? s->opt->maximum : -log1p (-q) / scale;
