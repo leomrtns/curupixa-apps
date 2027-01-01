@@ -101,3 +101,10 @@ foreach(mode compare refine)
     message(FATAL_ERROR "Expected separate topology searches\n${log}${tree}")
   endif()
 endforeach()
+
+# A long outlier must not force every short branch above the observed scale.
+file(WRITE extreme-start.nwk "[&U](A:1e200,B:.1,(C:.1,D:.1):.1);\n")
+check(0 "selected=full" --rounds 1 split.fa extreme-start.nwk)
+if(NOT tree MATCHES ":[0][.][0-9]" OR log MATCHES "minimum_length=[0-9.]+e[+]?[0-9]")
+  message(FATAL_ERROR "A long starting edge raised all optimisation lower bounds\n${log}${tree}")
+endif()

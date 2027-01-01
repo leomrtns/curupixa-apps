@@ -54,7 +54,7 @@ Each round considers both nearest-neighbour interchanges (NNIs) around every int
 
 ### Automatic length bounds
 
-By default the positive lower optimisation bound is one floating-point spacing at the larger of the longest starting edge and one observed change per alignment column. The upper bound is the larger of that starting scale and the duration at which the model’s slowest exponential contrast falls below machine precision. These values use the equal-rates or Kimura model selected by this application. `--min` and `--max` override them independently. The diagnostic records both effective bounds and the starting minimum and maximum. The original distance estimates, including exact zeros, remain available from `dna-tree`.
+By default the positive lower optimisation bound is one floating-point spacing at the smaller of the shortest positive starting edge and one observed change per alignment column. The upper bound is the larger of that starting scale and the duration at which the model’s slowest exponential contrast falls below machine precision. These values use the equal-rates or Kimura model selected by this application. `--min` and `--max` override them independently. A single very long edge therefore cannot raise the lower bound above ordinary short estimates. The diagnostic records both effective bounds and the starting minimum and maximum. The original distance estimates, including exact zeros, remain available from `dna-tree`.
 
 
 ## Models and inputs

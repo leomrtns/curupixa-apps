@@ -326,8 +326,16 @@ static crpx_status analyse (const arguments *input, crpx_global_t logger)
   crpx_branch_length_range range;
   s = crpx_tree_get_branch_length_range (start, &range);
   if (s) goto done;
-  double scale = fmax (range.present ? range.maximum : 0, 1.0 / crpx_character_data_sites (data));
-  if (isnan (args->fit.minimum)) args->fit.minimum = scale - nextafter (scale, 0);
+  double observation_scale = 1.0 / crpx_character_data_sites (data);
+  double scale = fmax (range.present ? range.maximum : 0, observation_scale);
+  double smallest = observation_scale;
+  for (crpx_node_id v = 0; v < crpx_tree_node_count (start); ++v) if (v != crpx_tree_root (start)) {
+    double length;
+    s = crpx_tree_get_branch_length_or (start, v, 0, &length);
+    if (s) goto done;
+    if (length > 0 && length < smallest) smallest = length;
+  }
+  if (isnan (args->fit.minimum)) args->fit.minimum = smallest - nextafter (smallest, 0);
   /* Beyond this duration every contrast is smaller than machine precision under these models. */
   double states = crpx_character_data_states (data);
   double relaxation = args->fit.k80 ? fmax ((args->kappa + 2) / 4, (args->kappa + 2) / (2 * (args->kappa + 1)))
